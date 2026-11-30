@@ -1,0 +1,193 @@
+/* Cores do projeto aplicadas nas variáveis do Bootstrap */
+:root {
+    --fundo: #201f1f;
+    --principal: #dcedea;
+    --suporte: #2DBC94;
+
+    /* Fundo e texto da página */
+    --bs-bg-body: var(--fundo);
+    --bs-fg-body: var(--suporte);
+
+    /* theme-primary */
+    --bs-primary-bg: var(--principal);
+    --bs-primary-contrast: var(--fundo);
+    --bs-primary-focus-ring: var(--suporte);
+}
+
+/* ========== Header ========== */
+
+/* Header mais para baixo; cor e grossura das linhas */
+.cabecalho {
+    --bs-border-color: var(--principal);
+    --bs-border-width: 2px;
+    margin-top: 15vh;
+}
+
+/* Opções do header: só texto, sem fundo e sem borda */
+.cabecalho .nav {
+    --bs-nav-gap: 0;
+    --bs-nav-link-padding-x: 0.25rem;
+    --bs-nav-link-color: var(--principal);
+    --bs-nav-link-hover-color: var(--suporte);
+    --bs-nav-link-hover-bg: transparent;
+    --bs-nav-link-active-color: var(--suporte);
+    --bs-nav-link-active-bg: transparent;
+}
+
+.cabecalho .nav-link:focus-visible {
+    outline-color: var(--suporte);
+}
+
+/* Serpente no lugar das linhas */
+.separador {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.serpente {
+    display: block;
+    width: 120%;
+    height: auto;             /* mantém a proporção */
+    filter: invert(1) url(#traco-ouroboros);        /* inverte as cores */
+    transform: scaleX(-1);    /* inverte na horizontal */
+    pointer-events: none;     /* não bloqueia o clique nas opções */
+}
+
+/* ========== Aba Atributos ========== */
+
+.tab-content {
+    padding-bottom: 6rem;     /* espaço para o botão Voltar */
+}
+
+.texto-atributos {
+    color: var(--principal);
+    text-align: justify;
+}
+
+/* Roda de atributos, com o Ouroboros como base */
+.roda {
+    --raio: 37%;              /* distância dos atributos até o centro */
+    --tamanho: 25%;           /* tamanho de cada atributo */
+    --bs-border-color: #ffffff;
+    --bs-border-width: 2px;
+    max-width: 34rem;         /* tamanho da roda */
+    color: #ffffff;
+    container-type: inline-size;  /* o texto acompanha o tamanho da roda */
+    filter: url(#traco-ouroboros);
+}
+
+.ouroboros {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: url(#traco-ouroboros)  url(#traco-ouroboros) invert(1);
+    rotate: 30deg;
+    pointer-events: none;
+}
+
+.roda-titulo {
+    font-size: 5cqi;
+}
+
+.filtros-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Deixa a borda dos círculos mais robusta e irregular */
+.atributo {
+    left: calc(50% + var(--raio) * cos(var(--angulo)));
+    top: calc(50% + var(--raio) * sin(var(--angulo)));
+    width: var(--tamanho);
+    background-color: var(--fundo);
+    border-width: 4.5px !important;
+}
+
+/* Linha entre o número e o nome também com o traço irregular */
+.atributo-linha {
+    width: 40%;
+    border-top-width: 2px !important;
+}
+
+.atributo-agi { --angulo: -90deg; }   /* em cima */
+.atributo-int { --angulo: -18deg; }   /* direita, em cima */
+.atributo-vig { --angulo: 54deg; }    /* direita, embaixo */
+.atributo-pre { --angulo: 126deg; }   /* esquerda, embaixo */
+.atributo-for { --angulo: 198deg; }   /* esquerda, em cima */
+.atributo-valor { font-size: 8cqi; }
+.atributo-nome  { font-size: 3cqi; }
+
+/* ========== Botão Voltar ========== */
+
+/* Escurece o botão quando o mouse passa por cima */
+.btn-solid:hover {
+    filter: brightness(0.85);
+}
+
+/* ========== Pontos restantes e botões de ajuste ========== */
+
+.pontos-restantes {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 35%, transparent);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--principal) 4%, transparent);
+    color: var(--principal);
+    font-size: 1rem;
+}
+
+.pontos-valor {
+    color: var(--suporte);
+    font-size: 1.35rem;
+}
+
+.pontos-valor.sem-pontos {
+    color: color-mix(in srgb, var(--principal) 55%, transparent);
+}
+
+.atributo-controle {
+    gap: 1.8cqi;
+}
+
+.btn-ajuste {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.2cqi;
+    height: 4.2cqi;
+    min-width: 22px;
+    min-height: 22px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--principal) 55%, transparent);
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--principal);
+    font-size: 3.4cqi;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-ajuste:hover:not(:disabled) {
+    background-color: var(--suporte);
+    border-color: var(--suporte);
+    color: var(--fundo);
+}
+
+.btn-ajuste:focus-visible {
+    outline: 2px solid var(--suporte);
+    outline-offset: 2px;
+}
+
+.btn-ajuste:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}

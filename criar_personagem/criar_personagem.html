@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG - Criar personagem</title>
+
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="criar_personagem.css">
+</head>
+<body>
+
+<svg class="filtros-svg" aria-hidden="true">
+    <defs>
+        <!-- Filtro para bordas dos círculos e da linha do atributo -->
+        <filter id="traco-ouroboros" x="-15%" y="-15%" width="160%" height="160%">
+            <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.045 0.09"
+                    numOctaves="3"
+                    seed="7"
+                    result="ruido" />
+            <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="ruido"
+                    scale="4.5"
+                    xChannelSelector="R"
+                    yChannelSelector="G" />
+        </filter>
+    </defs>
+</svg>
+
+<header class="container cabecalho">
+    <ul class="nav flex-column lg:flex-row lg:flex-nowrap align-items-center fs-lg fw-bold" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link active" id="aba-atributos" role="tab"
+                    data-bs-toggle="tab" data-bs-target="#atributos"
+                    aria-controls="atributos" aria-selected="true">Atributos</button>
+        </li>
+        <li class="separador d-none lg:d-block" aria-hidden="true">
+            <img src="../imagens/serpente.png" alt="" class="serpente">
+        </li>
+        <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link" id="aba-arquetipo" role="tab"
+                    data-bs-toggle="tab" data-bs-target="#arquetipo"
+                    aria-controls="arquetipo" aria-selected="false">Arquétipo</button>
+        </li>
+        <li class="d-none lg:d-block flex-grow-1 border-top" aria-hidden="true"></li>
+        <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link" id="aba-vocacao" role="tab"
+                    data-bs-toggle="tab" data-bs-target="#vocacao"
+                    aria-controls="vocacao" aria-selected="false">Vocação</button>
+        </li>
+        <li class="d-none lg:d-block flex-grow-1 border-top" aria-hidden="true"></li>
+        <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link" id="aba-modificadores" role="tab"
+                    data-bs-toggle="tab" data-bs-target="#modificadores"
+                    aria-controls="modificadores" aria-selected="false">Modificador de status</button>
+        </li>
+        <li class="d-none lg:d-block flex-grow-1 border-top" aria-hidden="true"></li>
+        <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link" id="aba-toques-finais" role="tab"
+                    data-bs-toggle="tab" data-bs-target="#toques-finais"
+                    aria-controls="toques-finais" aria-selected="false">Toques finais</button>
+        </li>
+    </ul>
+</header>
+
+<main class="container tab-content">
+    <section class="tab-pane active" id="atributos" role="tabpanel" aria-labelledby="aba-atributos">
+        <div class="row g-5 justify-content-center align-items-center mt-3">
+
+            <!-- Texto e contador à esquerda -->
+            <div class="col-12 lg:col-5">
+                <p class="texto-atributos fs-xl">
+                    Quando você cria um personagem, todos os seus atributos começam em 0 e você
+                    recebe 8 pontos para distribuir entre eles como quiser. O valor máximo inicial
+                    que você pode ter em cada atributo é 3.
+                </p>
+
+                <div class="pontos-restantes mt-4" aria-live="polite">
+                    <span class="pontos-label">Pontos restantes:</span>
+                    <span class="pontos-valor fw-bold" id="pontos-restantes">8</span>
+                </div>
+            </div>
+
+            <!-- Roda de atributos à direita -->
+            <div class="col-12 lg:col-6">
+                <div class="roda position-relative ratio-1x1 mx-auto">
+                    <img src="../imagens/Ouroboros.png" alt="" class="ouroboros">
+
+                    <div class="roda-titulo position-absolute top-50 start-50 translate-middle fw-bold text-uppercase">Atributos</div>
+
+                    <div class="atributo atributo-agi position-absolute translate-middle ratio-1x1 d-flex flex-column justify-content-center align-items-center rounded-circle border lh-1" data-atributo="agi">
+                        <div class="atributo-controle d-flex align-items-center justify-content-center">
+                            <button type="button" class="btn-ajuste btn-menos" aria-label="Diminuir Destreza">-</button>
+                            <span class="atributo-valor" id="valor-agi">0</span>
+                            <button type="button" class="btn-ajuste btn-mais" aria-label="Aumentar Destreza">+</button>
+                        </div>
+                        <span class="atributo-linha border-top my-1"></span>
+                        <span class="atributo-nome fw-bold text-uppercase">Destreza</span>
+                    </div>
+
+                    <div class="atributo atributo-int position-absolute translate-middle ratio-1x1 d-flex flex-column justify-content-center align-items-center rounded-circle border lh-1" data-atributo="int">
+                        <div class="atributo-controle d-flex align-items-center justify-content-center">
+                            <button type="button" class="btn-ajuste btn-menos" aria-label="Diminuir Inteligência">-</button>
+                            <span class="atributo-valor" id="valor-int">0</span>
+                            <button type="button" class="btn-ajuste btn-mais" aria-label="Aumentar Inteligência">+</button>
+                        </div>
+                        <span class="atributo-linha border-top my-1"></span>
+                        <span class="atributo-nome fw-bold text-uppercase">Inteligência</span>
+                    </div>
+
+                    <div class="atributo atributo-vig position-absolute translate-middle ratio-1x1 d-flex flex-column justify-content-center align-items-center rounded-circle border lh-1" data-atributo="vig">
+                        <div class="atributo-controle d-flex align-items-center justify-content-center">
+                            <button type="button" class="btn-ajuste btn-menos" aria-label="Diminuir Vitalidade">-</button>
+                            <span class="atributo-valor" id="valor-vig">0</span>
+                            <button type="button" class="btn-ajuste btn-mais" aria-label="Aumentar Vitalidade">+</button>
+                        </div>
+                        <span class="atributo-linha border-top my-1"></span>
+                        <span class="atributo-nome fw-bold text-uppercase">Vitalidade</span>
+                    </div>
+
+                    <div class="atributo atributo-pre position-absolute translate-middle ratio-1x1 d-flex flex-column justify-content-center align-items-center rounded-circle border lh-1" data-atributo="pre">
+                        <div class="atributo-controle d-flex align-items-center justify-content-center">
+                            <button type="button" class="btn-ajuste btn-menos" aria-label="Diminuir Presença">-</button>
+                            <span class="atributo-valor" id="valor-pre">0</span>
+                            <button type="button" class="btn-ajuste btn-mais" aria-label="Aumentar Presença">+</button>
+                        </div>
+                        <span class="atributo-linha border-top my-1"></span>
+                        <span class="atributo-nome fw-bold text-uppercase">Presença</span>
+                    </div>
+
+                    <div class="atributo atributo-for position-absolute translate-middle ratio-1x1 d-flex flex-column justify-content-center align-items-center rounded-circle border lh-1" data-atributo="for">
+                        <div class="atributo-controle d-flex align-items-center justify-content-center">
+                            <button type="button" class="btn-ajuste btn-menos" aria-label="Diminuir Força">-</button>
+                            <span class="atributo-valor" id="valor-for">0</span>
+                            <button type="button" class="btn-ajuste btn-mais" aria-label="Aumentar Força">+</button>
+                        </div>
+                        <span class="atributo-linha border-top my-1"></span>
+                        <span class="atributo-nome fw-bold text-uppercase">Força</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="tab-pane" id="arquetipo" role="tabpanel" aria-labelledby="aba-arquetipo">
+        <!-- Conteúdo de Arquétipo -->
+    </section>
+
+    <section class="tab-pane" id="vocacao" role="tabpanel" aria-labelledby="aba-vocacao">
+        <!-- Conteúdo de Vocação -->
+    </section>
+
+    <section class="tab-pane" id="modificadores" role="tabpanel" aria-labelledby="aba-modificadores">
+        <!-- Conteúdo de Modificador de status -->
+    </section>
+
+    <section class="tab-pane" id="toques-finais" role="tabpanel" aria-labelledby="aba-toques-finais">
+        <!-- Conteúdo de Toques finais -->
+    </section>
+</main>
+
+<a href="../inicio/inicio.html" class="btn-solid theme-primary position-fixed bottom-0 start-0 m-4">Voltar</a>
+
+<script type="module" src="../js/bootstrap.bundle.min.js"></script>
+<script type="module" src="criar_personagem.js"></script>
+</body>
+</html>

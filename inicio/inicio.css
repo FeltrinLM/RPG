@@ -1,0 +1,25 @@
+/* Cores do projeto aplicadas nas variáveis do Bootstrap */
+:root {
+    --verde-claro: #bcd382;
+    --vermelho: #a10b2b;
+    --verde: #66ab56;
+
+    /* Fundo e texto da página */
+    --bs-bg-body: var(--verde);
+    --bs-fg-body: var(--vermelho);
+
+    /* theme-primary */
+    --bs-primary-bg: var(--vermelho);
+    --bs-primary-contrast: var(--verde-claro);
+    --bs-primary-focus-ring: var(--vermelho);
+
+    /* theme-secondary */
+    --bs-secondary-bg: var(--verde-claro);
+    --bs-secondary-contrast: var(--vermelho);
+    --bs-secondary-focus-ring: var(--vermelho);
+}
+
+/* Escurece o botão quando o mouse passa por cima */
+.btn-solid:hover {
+    filter: brightness(0.85);
+}
