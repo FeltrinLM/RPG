@@ -1,3 +1,16 @@
+import "./atributos.js";
+import "./modificadores.js";
+import "./arquetipo.js";
+import "./vocacao.js";
+import "./toques_finais.js";
+import { salvarRascunhoNoCache } from "./estado_ficha.js";
+
+document.addEventListener("click", (event) => {
+    if (event.target.closest("button, [role='tab'], a")) {
+        setTimeout(salvarRascunhoNoCache, 0);
+    }
+});
+
 const PONTOS_TOTAIS = 8;
 const MIN_ATRIBUTO = 0;
 const MAX_ATRIBUTO = 3;
@@ -12,6 +25,8 @@ const atributos = {
 
 const pontosRestantesEl = document.getElementById("pontos-restantes");
 const cardsAtributo = document.querySelectorAll(".atributo[data-atributo]");
+
+
 
 function calcularPontosGastos() {
     return Object.values(atributos).reduce((soma, valor) => soma + valor, 0);

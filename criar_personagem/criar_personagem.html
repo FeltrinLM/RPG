@@ -11,6 +11,38 @@
 <body>
 
 <svg class="filtros-svg" aria-hidden="true">
+
+    <filter id="tinta-escorrendo" x="-20%" y="-10%" width="140%" height="160%">
+        <!-- Ruído alongado na vertical para puxar o escorrido para baixo -->
+        <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.090 0.001"
+                numOctaves="3"
+                seed="11"
+                result="ruido" />
+
+        <!-- Distorce o elemento principalmente no eixo Y (escorrendo) -->
+        <feDisplacementMap
+                in="SourceGraphic"
+                in2="ruido"
+                scale="40"
+                xChannelSelector="R"
+                yChannelSelector="G"
+                result="deslocado" />
+
+        <!-- Suaviza e cria o efeito de tinta líquida/viscosa -->
+        <feGaussianBlur in="deslocado" stdDeviation="2.2" result="borrado" />
+        <feColorMatrix
+                in="borrado"
+                type="matrix"
+                values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 18 -7"
+                result="tinta" />
+
+        <feComposite in="tinta" in2="SourceGraphic" operator="over" />
+    </filter>
     <defs>
         <!-- Filtro para bordas dos círculos e da linha do atributo -->
         <filter id="traco-ouroboros" x="-15%" y="-15%" width="160%" height="160%">
@@ -147,19 +179,152 @@
     </section>
 
     <section class="tab-pane" id="arquetipo" role="tabpanel" aria-labelledby="aba-arquetipo">
-        <!-- Conteúdo de Arquétipo -->
+        <div class="mt-5 pt-2">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-4">
+                <div>
+                    <h2 class="titulo-secao fw-bold text-uppercase mb-1">Arquétipo</h2>
+                    <p class="texto-atributos fs-lg mb-0">
+                        Escolha seu arquétipo. Clique em um card para revelar suas habilidades e selecioná-lo.
+                    </p>
+                </div>
+                <span class="modificador-selecionado-badge" id="arquetipo-status-atual">
+                    Selecionado: <strong>Nenhum</strong>
+                </span>
+            </div>
+
+            <div class="row g-4 align-items-start" id="cards-arquetipos">
+                <!-- Cards renderizados via arquetipo.js -->
+            </div>
+        </div>
     </section>
 
     <section class="tab-pane" id="vocacao" role="tabpanel" aria-labelledby="aba-vocacao">
-        <!-- Conteúdo de Vocação -->
+        <div class="mt-5 pt-2">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-4">
+                <div>
+                    <h2 class="titulo-secao fw-bold text-uppercase mb-1">Vocação</h2>
+                    <p class="texto-atributos fs-lg mb-0">
+                        Clique em uma vocação para ler sua história, perícia e poder. Use <strong>Escolher</strong> para definir.
+                    </p>
+                </div>
+                <span class="modificador-selecionado-badge" id="vocacao-status-atual">
+                    Selecionado: <strong>Nenhuma</strong>
+                </span>
+            </div>
+
+            <div class="lista-vocacoes" id="lista-vocacoes">
+                <!-- Cards horizontais renderizados via vocacao.js -->
+            </div>
+        </div>
     </section>
 
+    <!-- Conteúdo de Modificador de status -->
     <section class="tab-pane" id="modificadores" role="tabpanel" aria-labelledby="aba-modificadores">
-        <!-- Conteúdo de Modificador de status -->
+        <div class="mt-5 pt-2">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-4">
+                <div>
+                    <h2 class="titulo-secao fw-bold text-uppercase mb-1">Modificador de status</h2>
+                    <p class="texto-atributos fs-lg mb-0">
+                        Escolha como seu personagem define os pontos iniciais de vida (PV) e determinação (PD) e o ganho por nível.
+                    </p>
+                </div>
+                <span class="modificador-selecionado-badge" id="modificador-status-atual">
+                    Selecionado: <strong>Nenhum</strong>
+                </span>
+            </div>
+
+            <div class="row g-4" id="cards-modificadores">
+                <!-- Cards renderizados via modificadores.js -->
+            </div>
+        </div>
     </section>
 
     <section class="tab-pane" id="toques-finais" role="tabpanel" aria-labelledby="aba-toques-finais">
-        <!-- Conteúdo de Toques finais -->
+        <form id="form-toques-finais" class="toques-finais-form mt-5 pt-2" novalidate>
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-4">
+                <div>
+                    <h2 class="titulo-secao fw-bold text-uppercase mb-1">Toques finais</h2>
+                    <p class="texto-atributos fs-lg mb-0">
+                        Dê identidade ao seu personagem. Apenas o nome é obrigatório para concluir.
+                    </p>
+                </div>
+                <span class="toques-obrigatorio-aviso">
+                    <span class="destaque-obrigatorio">*</span> Obrigatório
+                </span>
+            </div>
+
+            <!-- Nome do personagem em destaque (único obrigatório) -->
+            <div class="campo-nome-destaque mb-4">
+                <label for="nome-personagem" class="form-label rotulo-nome-destaque">
+                    Nome do personagem <span class="destaque-obrigatorio" aria-hidden="true">*</span>
+                </label>
+                <input
+                        type="text"
+                        id="nome-personagem"
+                        name="nome"
+                        class="form-control input-nome-destaque"
+                        placeholder="Ex.: Livinho, Fernanda, Lucia, Jason..."
+                        required
+                        autocomplete="off"
+                >
+                <div class="mensagem-erro" id="erro-nome-personagem" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- Campos narrativos opcionais -->
+            <div class="row g-4">
+                <div class="col-12 md:col-6">
+                    <label for="aparencia-personagem" class="form-label rotulo-campo">Aparência</label>
+                    <textarea
+                            id="aparencia-personagem"
+                            name="aparencia"
+                            class="form-control campo-texto-rpg"
+                            rows="4"
+                            placeholder="Como voce se parece? Traços físicos, cicatrizes, roupas, postura..."
+                    ></textarea>
+                </div>
+
+                <div class="col-12 md:col-6">
+                    <label for="personalidade-personagem" class="form-label rotulo-campo">Personalidade</label>
+                    <textarea
+                            id="personalidade-personagem"
+                            name="personalidade"
+                            class="form-control campo-texto-rpg"
+                            rows="4"
+                            placeholder="Quais são seus ideais, opiniões, manias, medos ou jeito de falar?"
+                    ></textarea>
+                </div>
+
+                <div class="col-12 md:col-6">
+                    <label for="historico-personagem" class="form-label rotulo-campo">Histórico</label>
+                    <textarea
+                            id="historico-personagem"
+                            name="historico"
+                            class="form-control campo-texto-rpg"
+                            rows="4"
+                            placeholder="Ja aconteceu alguma coisa contigo?"
+                    ></textarea>
+                </div>
+
+                <div class="col-12 md:col-6">
+                    <label for="objetivo-personagem" class="form-label rotulo-campo">Objetivo</label>
+                    <textarea
+                            id="objetivo-personagem"
+                            name="objetivo"
+                            class="form-control campo-texto-rpg"
+                            rows="4"
+                            placeholder="além de sobreviver, qual é seu objetivo?"
+                    ></textarea>
+                </div>
+            </div>
+
+            <!-- Botão fixo visível enquanto a aba Toques finais estiver aberta -->
+            <div class="barra-finalizar" id="barra-finalizar-toques">
+                <span class="status-finalizar" id="status-finalizar">Aguardando finalização</span>
+                <button type="submit" class="btn-solid theme-primary btn-finalizar" id="btn-finalizar-ficha">
+                    Finalizar
+                </button>
+            </div>
+        </form>
     </section>
 </main>
 

@@ -10,10 +10,76 @@
 </head>
 <body>
 
-<main class="d-flex flex-column justify-content-center align-items-center min-vh-100">
-    <div class="d-grid gap-3 col-10 sm:col-6 md:col-4 lg:col-3">
-        <a href="../criar_personagem/criar_personagem.html" class="btn-solid theme-primary btn-lg">Criar personagem</a>
-        <button type="button" class="btn-solid theme-secondary btn-lg">Exportar personagem</button>
+<svg class="filtros-svg" aria-hidden="true">
+    <defs>
+        <!-- Distorção forte + desgaste e apagamento irregular do título -->
+        <filter id="extincao-destruido-apagado" x="-20%" y="-25%" width="140%" height="150%">
+            <!-- 1) Distorção bruta nas letras -->
+            <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.045 0.11"
+                    numOctaves="4"
+                    seed="29"
+                    result="ruido-distorcao" />
+            <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="ruido-distorcao"
+                    scale="10.5"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="forma-destruida" />
+
+            <!-- 2) Máscara irregular para apagar trechos/manchas do texto -->
+            <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.038 0.055"
+                    numOctaves="4"
+                    seed="83"
+                    result="ruido-apagado" />
+            <feColorMatrix
+                    in="ruido-apagado"
+                    type="matrix"
+                    values="0 0 0 0 0
+                        0 0 0 0 0
+                        0 0 0 0 0
+                        0 0 0 4.6 -1.65"
+                    result="mascara-visibilidade" />
+            <feComposite
+                    in="forma-destruida"
+                    in2="mascara-visibilidade"
+                    operator="in"
+                    result="partes-visiveis" />
+
+            <!-- 3) Versão bem desbotada/apagada por baixo para não sumir por completo -->
+            <feComponentTransfer in="forma-destruida" result="base-apagada">
+                <feFuncA type="linear" slope="0.22" />
+            </feComponentTransfer>
+
+            <!-- 4) Pequeno borrado/escorrido irregular nas partes visíveis -->
+            <feGaussianBlur in="partes-visiveis" stdDeviation="0.9" result="suave-visivel" />
+
+            <feMerge>
+                <feMergeNode in="base-apagada" />
+                <feMergeNode in="suave-visivel" />
+            </feMerge>
+        </filter>
+    </defs>
+</svg>
+
+<main class="tela-inicial d-flex flex-column justify-content-center align-items-center min-vh-100 px-3">
+    <div class="palco-titulo text-center">
+        <h1 class="titulo-extincao text-uppercase fw-bold" data-texto="Extinção">
+            <span class="parte-antes-o">EXTINÇÃO</span><span class="letra-o-wrapper"><img src="../imagens/coruja.png" alt="" class="coruja-sobre-o" aria-hidden="true"><span class="letra-o"></span></span>
+        </h1>
+    </div>
+
+    <div class="d-grid gap-3 col-10 sm:col-6 md:col-4 lg:col-3 acoes-iniciais mt-4">
+        <a href="../criar_personagem/criar_personagem.html" class="btn-solid theme-primary btn-lg botao-rpg">
+            Criar personagem
+        </a>
+        <button type="button" class="btn-solid theme-secondary btn-lg botao-rpg" id="btn-exportar-personagem">
+            Exportar personagem
+        </button>
     </div>
 </main>
 

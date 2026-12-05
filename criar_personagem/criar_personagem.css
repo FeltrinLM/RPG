@@ -48,7 +48,7 @@
     display: block;
     width: 120%;
     height: auto;             /* mantém a proporção */
-    filter: invert(1) url(#traco-ouroboros);        /* inverte as cores */
+    filter: invert(1);        /* inverte as cores */
     transform: scaleX(-1);    /* inverte na horizontal */
     pointer-events: none;     /* não bloqueia o clique nas opções */
 }
@@ -190,4 +190,615 @@
 .btn-ajuste:disabled {
     opacity: 0.25;
     cursor: not-allowed;
+}
+
+/* ========== Aba Modificador de status ========== */
+
+#modificadores > div {
+    margin-top: 2rem !important;
+}
+
+.titulo-secao {
+    color: var(--principal);
+    letter-spacing: 0.04em;
+}
+
+.modificador-selecionado-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 35%, transparent);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--principal) 4%, transparent);
+    color: var(--principal);
+    font-size: 0.95rem;
+}
+
+.modificador-selecionado-badge strong {
+    color: var(--suporte);
+}
+
+.card-modificador {
+    height: 100%;
+    padding: 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 30%, transparent);
+    border-radius: 0.75rem;
+    background-color: color-mix(in srgb, var(--principal) 3%, transparent);
+    color: var(--principal);
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-modificador:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--suporte) 70%, var(--principal));
+    background-color: color-mix(in srgb, var(--suporte) 6%, transparent);
+}
+
+.card-modificador:focus-visible {
+    outline: 2px solid var(--suporte);
+    outline-offset: 3px;
+}
+
+.card-modificador.ativo {
+    border-color: var(--suporte);
+    background-color: color-mix(in srgb, var(--suporte) 11%, transparent);
+    box-shadow: 0 0 0 1px var(--suporte);
+}
+
+.card-modificador-titulo {
+    color: var(--suporte);
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--principal) 18%, transparent);
+}
+
+.modificador-bloco-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--principal) 70%, transparent);
+    margin-bottom: 0.45rem;
+}
+
+.modificador-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.15rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.modificador-lista li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.98rem;
+    line-height: 1.4;
+}
+
+.modificador-lista li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--suporte);
+    font-weight: 700;
+}
+
+.card-modificador-rodape {
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--principal) 14%, transparent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--principal) 75%, transparent);
+}
+
+.card-modificador.ativo .card-modificador-rodape {
+    color: var(--suporte);
+}
+
+/* ========== Aba Toques finais ========== */
+
+.toques-finais-form {
+    padding-bottom: 5rem; /* espaço extra para não ficar escondido atrás da barra fixa */
+}
+
+.toques-obrigatorio-aviso {
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--principal) 75%, transparent);
+}
+
+.destaque-obrigatorio {
+    color: var(--suporte);
+    font-weight: 700;
+}
+
+/* Nome em destaque */
+.campo-nome-destaque {
+    padding: 1.25rem 1.4rem;
+    border: 1px solid color-mix(in srgb, var(--suporte) 55%, var(--principal) 15%);
+    border-radius: 0.75rem;
+    background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--suporte) 8%, transparent),
+            color-mix(in srgb, var(--principal) 3%, transparent)
+    );
+}
+
+.rotulo-nome-destaque {
+    color: var(--principal);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+}
+
+.input-nome-destaque {
+    background-color: color-mix(in srgb, var(--fundo) 85%, var(--principal) 5%);
+    border: 1px solid color-mix(in srgb, var(--principal) 40%, transparent);
+    border-radius: 0.5rem;
+    color: var(--principal);
+    font-size: 1.35rem;
+    font-weight: 600;
+    padding: 0.7rem 0.95rem;
+}
+
+.input-nome-destaque::placeholder,
+.campo-texto-rpg::placeholder {
+    color: color-mix(in srgb, var(--principal) 42%, transparent);
+    font-weight: 400;
+    font-size: 0.95rem;
+}
+
+.input-nome-destaque:focus,
+.campo-texto-rpg:focus {
+    background-color: color-mix(in srgb, var(--fundo) 80%, var(--suporte) 6%);
+    border-color: var(--suporte);
+    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--suporte) 22%, transparent);
+    color: var(--principal);
+    outline: none;
+}
+
+.input-nome-destaque.invalido {
+    border-color: #e06c75;
+    box-shadow: 0 0 0 0.2rem rgba(224, 108, 117, 0.2);
+}
+
+.mensagem-erro {
+    margin-top: 0.45rem;
+    min-height: 1.15rem;
+    font-size: 0.88rem;
+    color: #e06c75;
+}
+
+/* Campos narrativos */
+.rotulo-campo {
+    color: var(--principal);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.campo-texto-rpg {
+    background-color: color-mix(in srgb, var(--principal) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--principal) 28%, transparent);
+    border-radius: 0.6rem;
+    color: var(--principal);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    padding: 0.75rem 0.9rem;
+    resize: vertical;
+    min-height: 6.5rem;
+}
+
+/* Botão Finalizar fixo no canto inferior direito apenas quando a aba estiver ativa */
+.barra-finalizar {
+    display: none;
+}
+
+#toques-finais.active .barra-finalizar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    margin: 1.5rem;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.45rem 0.5rem 0.45rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 25%, transparent);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--fundo) 92%, black);
+    backdrop-filter: blur(6px);
+}
+
+.status-finalizar {
+    font-size: 0.85rem;
+    color: color-mix(in srgb, var(--principal) 75%, transparent);
+}
+
+.status-finalizar.pronto {
+    color: var(--suporte);
+    font-weight: 600;
+}
+
+.btn-finalizar:hover {
+    filter: brightness(0.85);
+}
+
+.alerta-pendencias {
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(224, 108, 117, 0.55);
+    border-radius: 0.75rem;
+    background-color: rgba(224, 108, 117, 0.08);
+    color: var(--principal);
+}
+
+.alerta-pendencias-titulo {
+    font-weight: 700;
+    color: #e06c75;
+    margin-bottom: 0.45rem;
+}
+
+.alerta-pendencias-lista {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.link-pendencia {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--principal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: left;
+}
+
+.link-pendencia:hover {
+    color: var(--suporte);
+}
+
+/* ========== Aba Arquétipo ========== */
+
+#arquetipo > div {
+    margin-top: 2rem !important;
+}
+
+.card-arquetipo {
+    --cor-arquetipo: var(--suporte);
+    position: relative;
+    width: 100%;
+    height: auto; /* importante para não esticar junto com os outros */
+    padding: 1.45rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 24%, transparent);
+    border-top: 4px solid var(--cor-arquetipo);
+    border-radius: 0.75rem;
+    background-color: color-mix(in srgb, var(--principal) 3%, transparent);
+    color: var(--principal);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.card-arquetipo--executor {
+    --cor-arquetipo: #d9485f; /* vermelho */
+}
+
+.card-arquetipo--vigilante {
+    --cor-arquetipo: #2DBC94; /* verde */
+}
+
+.card-arquetipo--estrategista {
+    --cor-arquetipo: #4a90e2; /* azul */
+}
+
+.card-arquetipo:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--cor-arquetipo) 65%, var(--principal) 20%);
+    background-color: color-mix(in srgb, var(--cor-arquetipo) 6%, transparent);
+}
+
+.card-arquetipo:focus-visible {
+    outline: 2px solid var(--cor-arquetipo);
+    outline-offset: 3px;
+}
+
+.card-arquetipo.selecionado {
+    border-color: var(--cor-arquetipo);
+    background-color: color-mix(in srgb, var(--cor-arquetipo) 12%, transparent);
+    box-shadow: 0 0 0 1px var(--cor-arquetipo);
+}
+
+.card-arquetipo-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+}
+
+.card-arquetipo-titulo {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--cor-arquetipo) 75%, var(--principal) 25%);
+}
+
+.card-arquetipo-indicador {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background-color: var(--cor-arquetipo);
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+.card-arquetipo-historia p {
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--principal) 92%, transparent);
+    margin-bottom: 0.85rem;
+}
+
+.card-arquetipo-historia p:last-child {
+    margin-bottom: 0;
+}
+
+/* Fechado por padrão em TODOS os cards */
+.card-arquetipo .card-arquetipo-habilidades {
+    display: none;
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed color-mix(in srgb, var(--cor-arquetipo) 50%, var(--principal) 20%);
+}
+
+/* Aberto SOMENTE no card que tem .expandido */
+.card-arquetipo.expandido .card-arquetipo-habilidades {
+    display: block;
+}
+
+.habilidades-rotulo {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--cor-arquetipo) 80%, var(--principal) 20%);
+    margin-bottom: 0.6rem;
+}
+
+.habilidades-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.habilidades-lista li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.92rem;
+    line-height: 1.42;
+    color: var(--principal);
+}
+
+.habilidades-lista li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--cor-arquetipo);
+    font-weight: 700;
+}
+
+.card-arquetipo-rodape {
+    margin-top: 1.1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--principal) 14%, transparent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--principal) 75%, transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-arquetipo.selecionado .card-arquetipo-rodape {
+    color: color-mix(in srgb, var(--cor-arquetipo) 80%, var(--principal) 20%);
+}
+
+.btn-selecionar-arquetipo {
+    padding: 0.35rem 0.85rem;
+    border-radius: 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--cor-arquetipo) 70%, var(--principal) 20%);
+    background-color: transparent;
+    color: var(--principal);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-selecionar-arquetipo:hover {
+    background-color: var(--cor-arquetipo);
+    border-color: var(--cor-arquetipo);
+    color: var(--fundo);
+}
+
+.card-arquetipo.selecionado .btn-selecionar-arquetipo {
+    background-color: var(--cor-arquetipo);
+    border-color: var(--cor-arquetipo);
+    color: var(--fundo);
+}
+
+/* ========== Aba Vocação (Cards Acordeão Horizontais) ========== */
+
+#vocacao > div {
+    margin-top: 2rem !important;
+}
+
+.lista-vocacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.card-vocacao {
+    border: 1px solid color-mix(in srgb, var(--principal) 18%, transparent);
+    border-radius: 0.75rem;
+    background-color: color-mix(in srgb, var(--principal) 3%, transparent);
+    color: var(--principal);
+    transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    overflow: hidden;
+}
+
+.card-vocacao:hover {
+    border-color: color-mix(in srgb, var(--principal) 36%, transparent);
+    background-color: color-mix(in srgb, var(--principal) 5%, transparent);
+}
+
+.card-vocacao.selecionada {
+    border-color: var(--suporte);
+    background-color: color-mix(in srgb, var(--suporte) 7%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--suporte) 60%, transparent);
+}
+
+.card-vocacao-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.3rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.card-vocacao-cabecalho:focus-visible {
+    outline: 2px solid var(--suporte);
+    outline-offset: -2px;
+}
+
+.card-vocacao-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.seta-vocacao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--suporte);
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.card-vocacao.aberta .seta-vocacao {
+    transform: rotate(180deg);
+}
+
+.card-vocacao-nome {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--principal);
+}
+
+.btn-escolher-vocacao {
+    padding: 0.42rem 1rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--suporte);
+    background-color: var(--suporte);
+    color: var(--fundo);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.14s ease, filter 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-escolher-vocacao:hover {
+    filter: brightness(0.9);
+    transform: translateY(-1px);
+}
+
+.card-vocacao.selecionada .btn-escolher-vocacao {
+    background-color: color-mix(in srgb, var(--suporte) 22%, transparent);
+    color: var(--suporte);
+    border-color: var(--suporte);
+}
+
+.card-vocacao-corpo {
+    padding: 0 1.3rem 1.35rem 3.05rem;
+    border-top: 1px solid color-mix(in srgb, var(--principal) 10%, transparent);
+    padding-top: 1rem;
+}
+
+.vocacao-historia {
+    font-size: 0.97rem;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--principal) 90%, transparent);
+    margin-bottom: 1rem;
+}
+
+.vocacao-detalhe {
+    margin-bottom: 0.7rem;
+    font-size: 0.96rem;
+    line-height: 1.5;
+}
+
+.vocacao-detalhe:last-child {
+    margin-bottom: 0;
+}
+
+.vocacao-rotulo {
+    color: var(--suporte);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    margin-right: 0.35rem;
+}
+
+.vocacao-sublista {
+    margin: 0.35rem 0 0 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+@media (max-width: 576px) {
+    .card-vocacao-cabecalho {
+        padding: 0.9rem 1rem;
+    }
+
+    .card-vocacao-corpo {
+        padding: 0.85rem 1rem 1.15rem 1rem;
+    }
 }

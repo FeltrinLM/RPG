@@ -1,25 +1,120 @@
 /* Cores do projeto aplicadas nas variáveis do Bootstrap */
 :root {
-    --verde-claro: #bcd382;
-    --vermelho: #a10b2b;
-    --verde: #66ab56;
+    --fundo: #201f1f;
+    --principal: #dcedea;
+    --suporte: #2DBC94;
 
     /* Fundo e texto da página */
-    --bs-bg-body: var(--verde);
-    --bs-fg-body: var(--vermelho);
+    --bs-bg-body: var(--fundo);
+    --bs-fg-body: var(--principal);
 
     /* theme-primary */
-    --bs-primary-bg: var(--vermelho);
-    --bs-primary-contrast: var(--verde-claro);
-    --bs-primary-focus-ring: var(--vermelho);
+    --bs-primary-bg: var(--suporte);
+    --bs-primary-contrast: var(--fundo);
+    --bs-primary-focus-ring: var(--suporte);
 
     /* theme-secondary */
-    --bs-secondary-bg: var(--verde-claro);
-    --bs-secondary-contrast: var(--vermelho);
-    --bs-secondary-focus-ring: var(--vermelho);
+    --bs-secondary-bg: transparent;
+    --bs-secondary-contrast: var(--principal);
+    --bs-secondary-focus-ring: var(--suporte);
 }
 
-/* Escurece o botão quando o mouse passa por cima */
+.filtros-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.tela-inicial {
+    position: relative;
+    background-color: var(--fundo);
+    color: var(--principal);
+    overflow: hidden;
+}
+
+/* Área que agrupa o título e a coruja sobre o "O" */
+.palco-titulo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 58rem;
+    min-height: clamp(12rem, 28vw, 20rem);
+}
+
+.titulo-extincao {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3.4rem, 11vw, 7.25rem);
+    line-height: 0.95;
+    letter-spacing: 0.1em;
+    color: var(--principal);
+    filter: url(#extincao-destruido-apagado);
+    transform: rotate(-1.6deg) skewX(-2.5deg);
+    user-select: none;
+}
+
+/* Mantém o "O" exatamente no lugar para a coruja pousar em cima */
+.letra-o-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.coruja-sobre-o {
+    position: absolute;
+    left: 50%;
+    top: 36%;
+    transform: translate(-50%, -55%);
+    width: 1.15em;
+    height: auto;
+    object-fit: contain;
+    filter: invert(1);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Botões principais */
+.acoes-iniciais {
+    position: relative;
+    z-index: 1;
+}
+
+.botao-rpg {
+    border-radius: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    transition: transform 0.16s ease, filter 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.theme-primary.botao-rpg {
+    background-color: var(--suporte);
+    border: 1px solid var(--suporte);
+    color: var(--fundo);
+}
+
+.theme-secondary.botao-rpg {
+    background-color: color-mix(in srgb, var(--principal) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--principal) 45%, transparent);
+    color: var(--principal);
+}
+
+.theme-secondary.botao-rpg:hover {
+    border-color: var(--suporte);
+    background-color: color-mix(in srgb, var(--suporte) 12%, transparent);
+    color: var(--principal);
+}
+
 .btn-solid:hover {
-    filter: brightness(0.85);
+    transform: translateY(-2px);
+    filter: brightness(0.9);
+}
+
+.botao-rpg:focus-visible {
+    outline: 2px solid var(--suporte);
+    outline-offset: 3px;
 }

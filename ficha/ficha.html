@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extinção — Ficha</title>
+
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="ficha.css">
+</head>
+<body>
+<section class="topo-ficha-identidade" aria-label="Identidade do personagem">
+    <div class="container py-4">
+        <div class="grade-identidade">
+            <!-- Foto do personagem com troca interativa -->
+            <div class="retrato-bloco">
+                <label for="input-foto-personagem" class="retrato-moldura" title="Clique para escolher uma foto">
+                    <img id="foto-personagem" src="" alt="Foto do personagem" class="retrato-img" hidden>
+                    <span id="retrato-placeholder" class="retrato-placeholder">
+                            <span>Foto</span>
+                            <small>Escolher</small>
+                        </span>
+                </label>
+                <input
+                        type="file"
+                        id="input-foto-personagem"
+                        accept="image/*"
+                        class="visually-hidden"
+                >
+            </div>
+
+            <!-- Campos do sistema Extinção -->
+            <div class="campos-identidade">
+                <div class="campo-linha">
+                    <span class="campo-rotulo">Personagem</span>
+                    <span class="campo-valor" id="campo-personagem">—</span>
+                </div>
+
+                <div class="campo-linha">
+                    <span class="campo-rotulo">Arquétipo</span>
+                    <span class="campo-valor" id="campo-arquetipo">—</span>
+                </div>
+
+                <div class="campo-linha">
+                    <span class="campo-rotulo">Vocação</span>
+                    <span class="campo-valor" id="campo-vocacao">—</span>
+                </div>
+
+                <div class="campo-linha">
+                    <span class="campo-rotulo">Status</span>
+                    <span class="campo-valor" id="campo-status">—</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main id="corpo-ficha" class="container py-4">
+    <div class="layout-meio-ficha">
+        <section class="bloco-pericias" aria-label="Perícias">
+            <h2 class="titulo-pericias text-uppercase fw-bold m-0">Perícias</h2>
+
+            <div class="grade-pericias-cabecalho" aria-hidden="true">
+                <span>Perícia</span>
+                <span class="text-center">Atributo</span>
+                <span class="text-center">Bônus</span>
+                <span class="text-center">Treino</span>
+                <span class="text-center">Outros</span>
+            </div>
+
+            <div class="lista-pericias" id="lista-pericias">
+                <!-- Linhas renderizadas via ficha.js -->
+            </div>
+        </section>
+    </div>
+</main>
+
+<script type="module" src="../js/bootstrap.bundle.min.js"></script>
+<script type="module" src="ficha.js"></script>
+</body>
+</html>
