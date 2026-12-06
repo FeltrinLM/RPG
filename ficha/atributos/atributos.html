@@ -1,0 +1,242 @@
+<aside class="coluna-atributos" aria-label="Atributos do personagem">
+    <div class="roda-ficha-wrapper">
+        <div class="roda roda-ficha" id="roda-atributos-ficha">
+            <img src="../../imagens/Ouroboros.png" alt="" class="ouroboros">
+
+            <div class="roda-titulo">Atributos</div>
+
+            <div class="atributo atributo-agi" data-atributo="agi">
+                <span class="atributo-valor" id="ficha-valor-agi">0</span>
+                <span class="atributo-linha"></span>
+                <span class="atributo-nome">Destreza</span>
+            </div>
+
+            <div class="atributo atributo-int" data-atributo="int">
+                <span class="atributo-valor" id="ficha-valor-int">0</span>
+                <span class="atributo-linha"></span>
+                <span class="atributo-nome">Inteligência</span>
+            </div>
+
+            <div class="atributo atributo-vig" data-atributo="vig">
+                <span class="atributo-valor" id="ficha-valor-vig">0</span>
+                <span class="atributo-linha"></span>
+                <span class="atributo-nome">Vitalidade</span>
+            </div>
+
+            <div class="atributo atributo-pre" data-atributo="pre">
+                <span class="atributo-valor" id="ficha-valor-pre">0</span>
+                <span class="atributo-linha"></span>
+                <span class="atributo-nome">Presença</span>
+            </div>
+
+            <div class="atributo atributo-for" data-atributo="for">
+                <span class="atributo-valor" id="ficha-valor-for">0</span>
+                <span class="atributo-linha"></span>
+                <span class="atributo-nome">Força</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="status-combate-ficha" aria-label="Status de combate">
+        <div class="topo-status-linha">
+            <div class="bloco-quadrado dropdown-nivel" id="dropdown-nivel">
+                <button
+                        type="button"
+                        class="quadrado-valor quadrado-gatilho"
+                        id="ficha-nivel-valor"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Nível do jogador"
+                >1</button>
+                <span class="quadrado-rotulo">Nível</span>
+                <ul class="lista-niveis" id="lista-niveis-opcoes" role="listbox" aria-label="Selecionar nível"></ul>
+            </div>
+
+            <div class="bloco-defesa" aria-label="Defesa do personagem">
+                <div class="escudo-defesa" title="Defesa total">
+                    <svg viewBox="0 0 64 72" class="escudo-svg" aria-hidden="true">
+                        <path
+                                d="M32 3L6 13.5V34C6 51.4 17.1 65.2 32 69C46.9 65.2 58 51.4 58 34V13.5L32 3Z"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="4.2"
+                                stroke-linejoin="round"
+                        />
+                    </svg>
+                    <span class="escudo-valor" id="ficha-defesa-total">10</span>
+                </div>
+
+                <div class="defesa-detalhes">
+                    <span class="defesa-titulo">DEFESA</span>
+                    <div class="defesa-formula">
+                        <span class="formula-texto">= 10 + DES +</span>
+
+                        <div class="parcela-defesa">
+                            <span class="parcela-valor" id="ficha-defesa-equip">0</span>
+                            <span class="parcela-rotulo">Equip.</span>
+                        </div>
+
+                        <span class="formula-mais">+</span>
+
+                        <div class="parcela-defesa">
+                            <input
+                                    type="number"
+                                    class="parcela-input"
+                                    id="ficha-defesa-outros"
+                                    value="0"
+                                    aria-label="Outros bônus de defesa"
+                            >
+                            <span class="parcela-rotulo">Outros.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linha Vida + Temporário -->
+        <div class="linha-recurso-dupla">
+            <div class="barra-recurso barra-vida barra-principal" data-recurso="vida">
+                <span class="barra-titulo">Vida</span>
+                <div class="barra-trilho">
+                    <div class="barra-preenchimento" id="barra-preenchimento-vida"></div>
+                    <div class="barra-controles">
+                        <div class="grupo-botoes-esq">
+                            <button type="button" class="btn-recurso" data-acao="-5" aria-label="Diminuir Vida em 5">«</button>
+                            <button type="button" class="btn-recurso" data-acao="-1" aria-label="Diminuir Vida em 1">‹</button>
+                        </div>
+
+                        <div class="barra-valores-editaveis">
+                            <input
+                                    type="number"
+                                    class="input-recurso"
+                                    id="ficha-vida-atual"
+                                    min="0"
+                                    value="0"
+                                    aria-label="Vida atual"
+                            >
+                            <span class="barra-separador">/</span>
+                            <input
+                                    type="number"
+                                    class="input-recurso"
+                                    id="ficha-vida-max"
+                                    min="0"
+                                    value="0"
+                                    aria-label="Vida máxima"
+                            >
+                        </div>
+
+                        <div class="grupo-botoes-dir">
+                            <button type="button" class="btn-recurso" data-acao="1" aria-label="Aumentar Vida em 1">›</button>
+                            <button type="button" class="btn-recurso" data-acao="5" aria-label="Aumentar Vida em 5">»</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="barra-recurso barra-vida-temp barra-temporaria" data-recurso="vidaTemp">
+                <span class="barra-titulo">Temporário</span>
+                <div class="barra-trilho">
+                    <div class="barra-preenchimento" id="barra-preenchimento-vidaTemp"></div>
+                    <div class="barra-controles">
+                        <button type="button" class="btn-recurso" data-acao="-1" aria-label="Diminuir Vida Temporária em 1">‹</button>
+
+                        <div class="barra-valores-editaveis">
+                            <input
+                                    type="number"
+                                    class="input-recurso"
+                                    id="ficha-vidaTemp-atual"
+                                    min="0"
+                                    value="0"
+                                    aria-label="Vida temporária atual"
+                            >
+                            <span class="barra-separador">/</span>
+                            <input
+                                    type="number"
+                                    class="input-recurso"
+                                    id="ficha-vidaTemp-max"
+                                    min="0"
+                                    value="0"
+                                    aria-label="Vida temporária máxima"
+                            >
+                        </div>
+
+                        <button type="button" class="btn-recurso" data-acao="1" aria-label="Aumentar Vida Temporária em 1">›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linha Determinação + Temporário -->
+        <div class="linha-recurso-dupla">
+            <div class="barra-recurso barra-determinacao barra-principal" data-recurso="determinacao">
+                <span class="barra-titulo">Determinação</span>
+                <div class="barra-trilho">
+                    <div class="barra-preenchimento" id="barra-preenchimento-determinacao"></div>
+                    <div class="barra-controles">
+                        <div class="grupo-botoes-esq">
+                            <button type="button" class="btn-recurso" data-acao="-5" aria-label="Diminuir Determinação em 5">«</button>
+                            <button type="button" class="btn-recurso" data-acao="-1" aria-label="Diminuir Determinação em 1">‹</button>
+                        </div>
+
+                        <div class="barra-valores-editaveis">
+                            <input
+                                    type="number"
+                                    class="input-recurso"
+                                    id="ficha-determinacao-atual"
+                                    min="0"
+                                    value="0"
+                                    aria-label="Determinação atual"
+                            >
+                            <span class="barra-separador">/</span>
+                            <input
+                                    type="number"
+                                    class="input-recurso"
+                                    id="ficha-determinacao-max"
+                                    min="0"
+                                    value="0"
+                                    aria-label="Determinação máxima"
+                            >
+                        </div>
+
+                        <div class="grupo-botoes-dir">
+                            <button type="button" class="btn-recurso" data-acao="1" aria-label="Aumentar Determinação em 1">›</button>
+                            <button type="button" class="btn-recurso" data-acao="5" aria-label="Aumentar Determinação em 5">»</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="barra-recurso barra-determinacao-temp barra-temporaria" data-recurso="determinacaoTemp">
+                <span class="barra-titulo">Temporário</span>
+                <div class="barra-trilho">
+                    <div class="barra-preenchimento" id="barra-preenchimento-determinacaoTemp"></div>
+                    <div class="barra-controles">
+                        <button type="button" class="btn-recurso" data-acao="-1" aria-label="Diminuir Determinação Temporária em 1">‹</button>
+
+                        <div class="barra-valores-editaveis">
+                            <input
+                                    type="number"
+                                    class="input-recurso"
+                                    id="ficha-determinacaoTemp-atual"
+                                    min="0"
+                                    value="0"
+                                    aria-label="Determinação temporária atual"
+                            >
+                            <span class="barra-separador">/</span>
+                            <input
+                                    type="number"
+                                    class="input-recurso"
+                                    id="ficha-determinacaoTemp-max"
+                                    min="0"
+                                    value="0"
+                                    aria-label="Determinação temporária máxima"
+                            >
+                        </div>
+
+                        <button type="button" class="btn-recurso" data-acao="1" aria-label="Aumentar Determinação Temporária em 1">›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</aside>

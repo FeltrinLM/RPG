@@ -7,13 +7,13 @@ const CHAVE_RASCUNHO = "extincao_personagem_rascunho";
 const CHAVE_FICHA_FINAL = "extincao_ficha_final";
 const PONTOS_ATRIBUTOS_INICIAIS = 8;
 
-// Caso atributos.js ainda não exporte uma função de leitura, este helper lê os valores do DOM
-// ou sincroniza via evento customizado "extincao:atributos-alterados"
 let estadoAtributos = {
     FOR: 0,
     AGI: 0,
+    DES: 0,
     INT: 0,
     VIG: 0,
+    VIT: 0,
     PRE: 0,
     pontosRestantes: PONTOS_ATRIBUTOS_INICIAIS,
 };
@@ -27,22 +27,26 @@ export function atualizarEstadoAtributos(novoEstado) {
 }
 
 export function obterEstadoAtributos() {
-    // Tenta ler contadores visuais caso existam na tela de atributos
-    const lerNumero = (id, fallback) => {
-        const el = document.getElementById(id);
-        if (!el) return fallback;
-        const valor = parseInt(el.textContent, 10);
-        return Number.isNaN(valor) ? fallback : valor;
-    };
+    const forVal = Number(estadoAtributos.FOR) || 0;
+    const agiVal = Number(estadoAtributos.AGI ?? estadoAtributos.DES) || 0;
+    const intVal = Number(estadoAtributos.INT) || 0;
+    const vigVal = Number(estadoAtributos.VIG ?? estadoAtributos.VIT) || 0;
+    const preVal = Number(estadoAtributos.PRE) || 0;
 
-    const pontosRestantesDom = lerNumero("pontos-restantes", estadoAtributos.pontosRestantes);
-    const totalGasto = Math.max(0, PONTOS_ATRIBUTOS_INICIAIS - pontosRestantesDom);
+    const totalGasto = forVal + agiVal + intVal + vigVal + preVal;
+    const pontosRestantes = PONTOS_ATRIBUTOS_INICIAIS - totalGasto;
 
     return {
-        ...estadoAtributos,
-        pontosRestantes: pontosRestantesDom,
+        FOR: forVal,
+        AGI: agiVal,
+        DES: agiVal,
+        INT: intVal,
+        VIG: vigVal,
+        VIT: vigVal,
+        PRE: preVal,
+        pontosRestantes,
         pontosGastos: totalGasto,
-        todosPontosGastos: pontosRestantesDom === 0 && totalGasto === PONTOS_ATRIBUTOS_INICIAIS,
+        todosPontosGastos: totalGasto === PONTOS_ATRIBUTOS_INICIAIS && pontosRestantes === 0,
     };
 }
 

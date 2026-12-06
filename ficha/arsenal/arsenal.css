@@ -1,0 +1,29 @@
+.coluna-arsenal {
+    width: 100%;
+    min-height: 100%;
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 14%, transparent);
+    background-color: color-mix(in srgb, var(--principal) 2.5%, transparent);
+    display: flex;
+    flex-direction: column;
+}
+
+.titulo-arsenal {
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: var(--principal);
+    margin-bottom: 0.9rem !important;
+}
+
+.conteudo-arsenal {
+    flex: 1;
+}
+
+@media (max-width: 992px) {
+    .coluna-arsenal {
+        min-height: 12rem;
+        padding: 0.85rem 0.75rem;
+    }
+}

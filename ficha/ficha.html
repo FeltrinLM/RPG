@@ -6,9 +6,45 @@
     <title>Extinção — Ficha</title>
 
     <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="./atributos/atributos.css">
+    <link rel="stylesheet" href="./pericias/pericias.css">
+    <link rel="stylesheet" href="./arsenal/arsenal.css">
     <link rel="stylesheet" href="ficha.css">
 </head>
 <body>
+<svg class="filtros-svg" aria-hidden="true">
+    <defs>
+        <filter id="traco-atributos" x="-10%" y="-10%" width="140%" height="140%">
+            <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.045 0.09"
+                    numOctaves="3"
+                    seed="7"
+                    result="ruido" />
+            <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="ruido"
+                    scale="3.0"
+                    xChannelSelector="R"
+                    yChannelSelector="G" />
+        </filter>
+        <filter id="traco-ouroboros" x="-15%" y="-15%" width="160%" height="160%">
+            <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.045 0.09"
+                    numOctaves="3"
+                    seed="7"
+                    result="ruido" />
+            <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="ruido"
+                    scale="4.5"
+                    xChannelSelector="R"
+                    yChannelSelector="G" />
+        </filter>
+    </defs>
+</svg>
+
 <section class="topo-ficha-identidade" aria-label="Identidade do personagem">
     <div class="container py-4">
         <div class="grade-identidade">
@@ -17,9 +53,9 @@
                 <label for="input-foto-personagem" class="retrato-moldura" title="Clique para escolher uma foto">
                     <img id="foto-personagem" src="" alt="Foto do personagem" class="retrato-img" hidden>
                     <span id="retrato-placeholder" class="retrato-placeholder">
-                            <span>Foto</span>
-                            <small>Escolher</small>
-                        </span>
+                        <span>Foto</span>
+                        <small>Escolher</small>
+                    </span>
                 </label>
                 <input
                         type="file"
@@ -55,23 +91,19 @@
     </div>
 </section>
 
-<main id="corpo-ficha" class="container py-4">
+<main id="corpo-ficha" class="py-4">
     <div class="layout-meio-ficha">
-        <section class="bloco-pericias" aria-label="Perícias">
-            <h2 class="titulo-pericias text-uppercase fw-bold m-0">Perícias</h2>
+        <div id="slot-atributos" class="slot-esquerda">
+            <!-- Carregado dinamicamente de ./atributos/atributos.html -->
+        </div>
 
-            <div class="grade-pericias-cabecalho" aria-hidden="true">
-                <span>Perícia</span>
-                <span class="text-center">Atributo</span>
-                <span class="text-center">Bônus</span>
-                <span class="text-center">Treino</span>
-                <span class="text-center">Outros</span>
-            </div>
+        <div id="slot-pericias" class="slot-centro">
+            <!-- Carregado dinamicamente de ./lista/pericias.html -->
+        </div>
 
-            <div class="lista-pericias" id="lista-pericias">
-                <!-- Linhas renderizadas via ficha.js -->
-            </div>
-        </section>
+        <div id="slot-arsenal" class="slot-direita">
+            <!-- Carregado dinamicamente de ./arsenal/arsenal.html -->
+        </div>
     </div>
 </main>
 

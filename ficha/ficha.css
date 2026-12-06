@@ -8,14 +8,20 @@
 }
 
 body {
-    background-color: var(--fundo);
-    color: var(--principal);
     margin: 0;
+    padding: 0;
+}
+
+.filtros-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
 }
 
 .topo-ficha-identidade {
-    border-bottom: 1px solid color-mix(in srgb, var(--principal) 12%, transparent);
-    background-color: color-mix(in srgb, var(--fundo) 92%, black);
+    margin-top: 0;
 }
 
 .grade-identidade {
@@ -108,134 +114,33 @@ body {
     text-overflow: ellipsis;
 }
 
-/* ========== Bloco Fino de Perícias no Meio ========== */
+/* ========== Layout Central (Esquerda + Centro + Direita) ========== */
 
 .layout-meio-ficha {
+    display: grid;
+    grid-template-columns: minmax(22rem, 1fr) auto minmax(22rem, 1fr);
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+
+.slot-esquerda,
+.slot-direita {
+    display: flex;
+    min-width: 0;
+}
+
+.slot-centro {
     display: flex;
     justify-content: center;
 }
 
-.bloco-pericias {
-    width: 100%;
-    max-width: 34rem; /* deixa a coluna mais fina e centralizada */
-    padding: 0.9rem 1rem;
-    border-radius: 0.5rem;
-    border: 1px solid color-mix(in srgb, var(--principal) 14%, transparent);
-    background-color: color-mix(in srgb, var(--principal) 2.5%, transparent);
-}
-
-.titulo-pericias {
-    font-size: 1.05rem;
-    letter-spacing: 0.08em;
-    text-align: center;
-    color: var(--principal);
-    margin-bottom: 0.7rem !important;
-}
-
-.grade-pericias-cabecalho,
-.linha-pericia {
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) 3.6rem 3.3rem 3.2rem 3.2rem;
-    align-items: center;
-    gap: 0.35rem;
-}
-
-.grade-pericias-cabecalho {
-    padding: 0 0.25rem 0.45rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--principal) 14%, transparent);
-    font-size: 0.66rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: color-mix(in srgb, var(--principal) 62%, transparent);
-}
-
-.lista-pericias {
-    display: flex;
-    flex-direction: column;
-}
-
-.linha-pericia {
-    padding: 0.34rem 0.25rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--principal) 7%, transparent);
-    font-size: 0.84rem;
-    line-height: 1.25;
-}
-
-.linha-pericia:last-child {
-    border-bottom: none;
-}
-
-.pericia-nome-bloco {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-width: 0;
-}
-
-.pericia-icone {
-    color: color-mix(in srgb, var(--principal) 55%, transparent);
-    font-size: 0.72rem;
-    flex-shrink: 0;
-}
-
-.pericia-nome {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: 500;
-}
-
-.pericia-atributo {
-    text-align: center;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: color-mix(in srgb, var(--principal) 68%, transparent);
-}
-
-.pericia-bonus {
-    text-align: center;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: color-mix(in srgb, var(--principal) 85%, transparent);
-}
-
-.input-pericia-valor {
-    width: 100%;
-    height: 1.45rem;
-    padding: 0 0.15rem;
-    border: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--principal) 28%, transparent);
-    background-color: transparent;
-    color: var(--principal);
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-align: center;
-    -moz-appearance: textfield;
-}
-
-.input-pericia-valor::-webkit-outer-spin-button,
-.input-pericia-valor::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-.input-pericia-valor:focus {
-    outline: none;
-    border-bottom-color: var(--suporte);
-    color: var(--suporte);
-}
-
-/* Destaque para perícia treinada pela vocação */
-.linha-pericia.treinada .pericia-icone,
-.linha-pericia.treinada .pericia-nome,
-.linha-pericia.treinada .pericia-bonus {
-    color: var(--suporte);
-    font-weight: 700;
-}
-
-.linha-pericia.treinada .input-pericia-valor {
-    border-bottom-color: color-mix(in srgb, var(--suporte) 65%, transparent);
+@media (max-width: 992px) {
+    .layout-meio-ficha {
+        grid-template-columns: 1fr;
+        padding: 0 0.75rem;
+    }
 }
 
 @media (max-width: 768px) {
@@ -248,16 +153,5 @@ body {
         width: 100%;
         grid-template-columns: 1fr;
         gap: 0.95rem;
-    }
-
-    .bloco-pericias {
-        max-width: 100%;
-        padding: 0.75rem 0.65rem;
-    }
-
-    .grade-pericias-cabecalho,
-    .linha-pericia {
-        grid-template-columns: minmax(0, 1.35fr) 3.1rem 2.9rem 2.8rem 2.8rem;
-        gap: 0.25rem;
     }
 }
