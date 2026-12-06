@@ -14,6 +14,9 @@ const MAPA_RODA_FICHA = [
     { chave: "for", sigla: "FOR", idValor: "ficha-valor-for" },
 ];
 
+const CHAVE_FICHA_FINAL = "extincao_ficha_final";
+const CHAVE_RASCUNHO = "extincao_personagem_rascunho";
+
 const REGRAS_MODIFICADOR_STATUS = {
     moderado: {
         vidaInicial: 10,
@@ -37,16 +40,68 @@ const REGRAS_MODIFICADOR_STATUS = {
 
 export function obterValorAtributo(ficha, sigla) {
     const attrs = ficha?.atributos || {};
-    if (sigla === "DES") {
+    if (sigla === "DES" || sigla === "AGI") {
         return Number(attrs.DES ?? attrs.AGI ?? 0) || 0;
     }
-    if (sigla === "VIT") {
+    if (sigla === "VIT" || sigla === "VIG") {
         return Number(attrs.VIT ?? attrs.VIG ?? 0) || 0;
     }
-    if (sigla === "PRE") {
+    if (sigla === "PRE" || sigla === "CAR") {
         return Number(attrs.PRE ?? attrs.CAR ?? 0) || 0;
     }
     return Number(attrs[sigla] ?? 0) || 0;
+}
+
+function gravarAtributoNaFicha(ficha, sigla, valor) {
+    if (!ficha || typeof ficha !== "object") return;
+    if (!ficha.atributos || typeof ficha.atributos !== "object") {
+        ficha.atributos = {};
+    }
+
+    const num = Number(valor);
+    const valorLimpo = Number.isNaN(num) ? 0 : Math.trunc(num);
+
+    if (sigla === "DES" || sigla === "AGI") {
+        ficha.atributos.DES = valorLimpo;
+        ficha.atributos.AGI = valorLimpo;
+        return;
+    }
+
+    if (sigla === "VIT" || sigla === "VIG") {
+        ficha.atributos.VIT = valorLimpo;
+        ficha.atributos.VIG = valorLimpo;
+        return;
+    }
+
+    if (sigla === "PRE" || sigla === "CAR") {
+        ficha.atributos.PRE = valorLimpo;
+        ficha.atributos.CAR = valorLimpo;
+        return;
+    }
+
+    ficha.atributos[sigla] = valorLimpo;
+}
+
+function persistirFichaAtualizada(ficha, dispararEventoAtributos = false) {
+    if (!ficha || typeof ficha !== "object") return;
+    try {
+        const serializada = JSON.stringify(ficha);
+        if (localStorage.getItem(CHAVE_FICHA_FINAL) !== null) {
+            localStorage.setItem(CHAVE_FICHA_FINAL, serializada);
+        } else {
+            localStorage.setItem(CHAVE_RASCUNHO, serializada);
+        }
+    } catch (erro) {
+        console.warn("Não foi possível persistir a ficha:", erro);
+    }
+
+    if (dispararEventoAtributos) {
+        document.dispatchEvent(
+            new CustomEvent("extincao:atributos-atualizados", {
+                detail: { ficha, atributos: ficha.atributos },
+            })
+        );
+    }
 }
 
 function normalizarChaveModificador(ficha) {
@@ -163,7 +218,7 @@ export function calcularDefesa(ficha, equipBonus = 0, outrosBonus = 0) {
     };
 }
 
-function extrairRecurso(ficha, chavesCandidatas, maxPadrao, atualPadrao = maxPadrao) {
+function extrairRecurso(ficha, chavesCandidatas, maxPadrao, atualPadrao = maxPadrao, semMaximo = false) {
     const fontes = [
         ficha,
         ficha?.status,
@@ -176,6 +231,13 @@ function extrairRecurso(ficha, chavesCandidatas, maxPadrao, atualPadrao = maxPad
         for (const chave of chavesCandidatas) {
             const valor = fonte[chave];
             if (valor && typeof valor === "object") {
+                if (semMaximo) {
+                    const atual = Number(valor.atual ?? valor.valor ?? valor.current ?? atualPadrao);
+                    return {
+                        atual: Number.isNaN(atual) ? 0 : Math.max(0, Math.floor(atual)),
+                        semMaximo: true,
+                    };
+                }
                 const max = Number(valor.max ?? valor.maximo ?? valor.total ?? maxPadrao);
                 const maxLimpo = Number.isNaN(max) ? maxPadrao : Math.max(0, max);
                 const atual = Number(valor.atual ?? valor.valor ?? valor.current ?? atualPadrao);
@@ -193,6 +255,9 @@ function extrairRecurso(ficha, chavesCandidatas, maxPadrao, atualPadrao = maxPad
             if (typeof direto === "number" || (typeof direto === "string" && direto.trim() !== "")) {
                 const num = Number(direto);
                 if (!Number.isNaN(num)) {
+                    if (semMaximo) {
+                        return { atual: Math.max(0, Math.floor(num)), semMaximo: true };
+                    }
                     const maxLimpo = Math.max(0, maxPadrao);
                     return {
                         atual: Math.max(0, Math.min(maxLimpo, num)),
@@ -203,6 +268,10 @@ function extrairRecurso(ficha, chavesCandidatas, maxPadrao, atualPadrao = maxPad
         }
     }
 
+    if (semMaximo) {
+        return { atual: Math.max(0, Math.floor(atualPadrao)), semMaximo: true };
+    }
+
     const maxFinal = Math.max(0, maxPadrao);
     return {
         atual: Math.max(0, Math.min(maxFinal, atualPadrao)),
@@ -210,16 +279,39 @@ function extrairRecurso(ficha, chavesCandidatas, maxPadrao, atualPadrao = maxPad
     };
 }
 
-function atualizarBarraVisual(containerEl, tipo, estado, { sincronizarAtualInput = true, sincronizarMaxInput = true } = {}) {
+function atualizarBarraVisual(
+    containerEl,
+    tipo,
+    estado,
+    { sincronizarAtualInput = true, sincronizarMaxInput = true } = {}
+) {
+    const barraSecao = containerEl.querySelector(`.barra-recurso[data-recurso="${tipo}"]`);
+    const atualInput = containerEl.querySelector(`#ficha-${tipo}-atual`);
+    const maxInput = containerEl.querySelector(`#ficha-${tipo}-max`);
+    const barraEl = containerEl.querySelector(`#barra-preenchimento-${tipo}`);
+
+    if (estado.semMaximo) {
+        const atualLimpo = Math.max(0, Math.floor(Number(estado.atual) || 0));
+        estado.atual = atualLimpo;
+
+        if (atualInput && sincronizarAtualInput && document.activeElement !== atualInput) {
+            atualInput.value = String(atualLimpo);
+        }
+
+        const temValor = atualLimpo > 0;
+        barraSecao?.classList.toggle("tem-valor", temValor);
+
+        if (barraEl) {
+            barraEl.style.width = temValor ? "100%" : "0%";
+        }
+        return;
+    }
+
     const maxLimpo = Math.max(0, Math.floor(Number(estado.max) || 0));
     const atualLimpo = Math.max(0, Math.min(maxLimpo, Math.floor(Number(estado.atual) || 0)));
 
     estado.max = maxLimpo;
     estado.atual = atualLimpo;
-
-    const atualInput = containerEl.querySelector(`#ficha-${tipo}-atual`);
-    const maxInput = containerEl.querySelector(`#ficha-${tipo}-max`);
-    const barraEl = containerEl.querySelector(`#barra-preenchimento-${tipo}`);
 
     if (atualInput && sincronizarAtualInput && document.activeElement !== atualInput) {
         atualInput.value = String(atualLimpo);
@@ -299,6 +391,7 @@ export async function montarModuloAtributos({
                                                 containerEl,
                                                 ficha,
                                                 htmlUrl = "./atributos.html",
+                                                onSalvarAtributos,
                                             }) {
     if (!containerEl) return;
 
@@ -309,12 +402,19 @@ export async function montarModuloAtributos({
     }
     containerEl.innerHTML = await resposta.text();
 
-    MAPA_RODA_FICHA.forEach(({ sigla, idValor }) => {
-        const valorEl = containerEl.querySelector(`#${idValor}`);
-        if (valorEl) {
-            valorEl.textContent = String(obterValorAtributo(ficha, sigla));
-        }
-    });
+    const colunaEl = containerEl.querySelector(".coluna-atributos") || containerEl;
+    const btnEditarAtributos = containerEl.querySelector("#btn-editar-atributos");
+
+    const renderizarValoresRoda = () => {
+        MAPA_RODA_FICHA.forEach(({ sigla, idValor }) => {
+            const valorEl = containerEl.querySelector(`#${idValor}`);
+            if (valorEl) {
+                valorEl.textContent = String(obterValorAtributo(ficha, sigla));
+            }
+        });
+    };
+
+    renderizarValoresRoda();
 
     const nivelBruto = Number(ficha?.nivel ?? ficha?.status?.nivel ?? 1);
     let nivelAtual = Math.max(1, Math.min(20, Number.isNaN(nivelBruto) ? 1 : nivelBruto));
@@ -351,7 +451,7 @@ export async function montarModuloAtributos({
 
     const recursosEstado = {
         vida: extrairRecurso(ficha, ["vida", "pv", "pontosDeVida"], maxInicial.vidaMax),
-        vidaTemp: extrairRecurso(ficha, ["vidaTemporaria", "pvTemp", "vidaTemp"], 0, 0),
+        vidaTemp: extrairRecurso(ficha, ["vidaTemporaria", "pvTemp", "vidaTemp"], 0, 0, true),
         determinacao: extrairRecurso(
             ficha,
             ["determinacao", "pd", "pontosDeDeterminacao", "esforco", "pe", "sanidade"],
@@ -361,8 +461,21 @@ export async function montarModuloAtributos({
             ficha,
             ["determinacaoTemporaria", "pdTemp", "determinacaoTemp"],
             0,
-            0
+            0,
+            true
         ),
+    };
+
+    const sincronizarRecursosNaFicha = () => {
+        if (!ficha || typeof ficha !== "object") return;
+        ficha.vida = { atual: recursosEstado.vida.atual, max: recursosEstado.vida.max };
+        ficha.vidaTemporaria = recursosEstado.vidaTemp.atual;
+        ficha.determinacao = {
+            atual: recursosEstado.determinacao.atual,
+            max: recursosEstado.determinacao.max,
+        };
+        ficha.determinacaoTemporaria = recursosEstado.determinacaoTemp.atual;
+        persistirFichaAtualizada(ficha, false);
     };
 
     Object.entries(recursosEstado).forEach(([tipo, estado]) => {
@@ -371,13 +484,24 @@ export async function montarModuloAtributos({
         const atualInput = containerEl.querySelector(`#ficha-${tipo}-atual`);
         const maxInput = containerEl.querySelector(`#ficha-${tipo}-max`);
 
-        const confirmarAtual = () => {
-            if (!atualInput) return;
-            estado.atual = Number(atualInput.value) || 0;
-            atualizarBarraVisual(containerEl, tipo, estado);
-        };
-
         if (atualInput) {
+            if (estado.semMaximo) {
+                atualInput.addEventListener("input", () => {
+                    if (atualInput.value === "") return;
+                    estado.atual = Math.max(0, Math.floor(Number(atualInput.value) || 0));
+                    atualizarBarraVisual(containerEl, tipo, estado, {
+                        sincronizarAtualInput: false,
+                    });
+                    sincronizarRecursosNaFicha();
+                });
+            }
+
+            const confirmarAtual = () => {
+                estado.atual = Number(atualInput.value) || 0;
+                atualizarBarraVisual(containerEl, tipo, estado);
+                sincronizarRecursosNaFicha();
+            };
+
             atualInput.addEventListener("keydown", (e) => {
                 if (e.key === "Enter") {
                     e.preventDefault();
@@ -390,7 +514,7 @@ export async function montarModuloAtributos({
             atualInput.addEventListener("blur", confirmarAtual);
         }
 
-        if (maxInput) {
+        if (maxInput && !estado.semMaximo) {
             maxInput.addEventListener("input", () => {
                 if (maxInput.value === "") return;
                 estado.max = Number(maxInput.value);
@@ -409,6 +533,7 @@ export async function montarModuloAtributos({
                     estado.atual = estado.max;
                 }
                 atualizarBarraVisual(containerEl, tipo, estado);
+                sincronizarRecursosNaFicha();
             };
 
             maxInput.addEventListener("keydown", (e) => {
@@ -448,6 +573,7 @@ export async function montarModuloAtributos({
 
         atualizarBarraVisual(containerEl, "vida", recursosEstado.vida);
         atualizarBarraVisual(containerEl, "determinacao", recursosEstado.determinacao);
+        sincronizarRecursosNaFicha();
     };
 
     configurarDropdownNivel(containerEl, nivelAtual, (novoNivel) => {
@@ -464,7 +590,100 @@ export async function montarModuloAtributos({
                 const delta = Number(btn.dataset.acao) || 0;
                 estado.atual += delta;
                 atualizarBarraVisual(containerEl, tipo, estado);
+                sincronizarRecursosNaFicha();
             });
         });
+    });
+
+    let editandoAtributos = false;
+
+    const elementosValor = MAPA_RODA_FICHA.map(({ sigla, idValor }) => ({
+        sigla,
+        el: containerEl.querySelector(`#${idValor}`),
+    })).filter(({ el }) => Boolean(el));
+
+    const entrarModoEdicao = () => {
+        editandoAtributos = true;
+        colunaEl.classList.add("editando-atributos");
+
+        if (btnEditarAtributos) {
+            btnEditarAtributos.setAttribute("aria-pressed", "true");
+            btnEditarAtributos.setAttribute("aria-label", "Confirmar atributos");
+            btnEditarAtributos.setAttribute("title", "Confirmar atributos");
+        }
+
+        elementosValor.forEach(({ sigla, el }) => {
+            el.textContent = String(obterValorAtributo(ficha, sigla));
+            el.contentEditable = "true";
+            el.setAttribute("inputmode", "numeric");
+        });
+
+        elementosValor[0]?.el.focus();
+    };
+
+    const confirmarEdicao = () => {
+        if (!editandoAtributos) return;
+
+        elementosValor.forEach(({ sigla, el }) => {
+            const textoLimpo = (el.textContent || "").replace(/[^\d-]/g, "").trim();
+            const valorNumerico = textoLimpo === "" || textoLimpo === "-" ? 0 : Number(textoLimpo) || 0;
+            gravarAtributoNaFicha(ficha, sigla, valorNumerico);
+            el.contentEditable = "false";
+            el.removeAttribute("inputmode");
+            el.textContent = String(valorNumerico);
+        });
+
+        editandoAtributos = false;
+        colunaEl.classList.remove("editando-atributos");
+
+        if (btnEditarAtributos) {
+            btnEditarAtributos.setAttribute("aria-pressed", "false");
+            btnEditarAtributos.setAttribute("aria-label", "Editar atributos");
+            btnEditarAtributos.setAttribute("title", "Editar atributos");
+        }
+
+        renderizarValoresRoda();
+        renderizarDefesa();
+        aplicarNivel(nivelAtual, false);
+        persistirFichaAtualizada(ficha, true);
+
+        if (typeof onSalvarAtributos === "function") {
+            onSalvarAtributos(ficha);
+        }
+    };
+
+    elementosValor.forEach(({ el }) => {
+        el.addEventListener("keydown", (e) => {
+            if (!editandoAtributos) return;
+
+            if (e.key === "Enter") {
+                e.preventDefault();
+                confirmarEdicao();
+                return;
+            }
+
+            const teclasPermitidas = [
+                "Backspace",
+                "Delete",
+                "ArrowLeft",
+                "ArrowRight",
+                "Tab",
+                "Home",
+                "End",
+                "-",
+            ];
+            if (!teclasPermitidas.includes(e.key) && !/^\d$/.test(e.key)) {
+                e.preventDefault();
+            }
+        });
+    });
+
+    btnEditarAtributos?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!editandoAtributos) {
+            entrarModoEdicao();
+        } else {
+            confirmarEdicao();
+        }
     });
 }

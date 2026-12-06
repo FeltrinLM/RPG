@@ -5,7 +5,7 @@ const VOCACOES = [
         historia:
             "Quando tudo desabou, não foi a força nem a esperteza que te manteve vivo, foi ter alguém para proteger. Os outros corriam para se salvar, e você se pegou parando, voltando, ficando entre eles e o perigo. É isso que você é agora: aquele que não deixa ninguém para trás.",
         periciaTreinada: "Fortitude",
-        poder: [
+        habilidade: [
             "Guardião. Uma vez por turno, gastando 2 PD, você pode receber um ataque que um aliado receberia à distância média.",
         ],
     },
@@ -15,7 +15,7 @@ const VOCACOES = [
         historia:
             "Tanta gente caiu na sua frente que, em algum momento, você parou de contar e passou a agir. Não é caçando nem lutando que você faz diferença, e sim mantendo os outros respirando. Cada pessoa de pé no grupo é uma vitória sua, e cada uma que se vai pesa em dobro.",
         periciaTreinada: "Sobrevivência",
-        poder: [
+        habilidade: [
             "Remédio improvisado. Por 2 PD, você pode fazer um teste de Sobrevivência para coletar recursos próximos. Se for bem-sucedido, cria um suprimento médico que cura 1d6 de quem o consumir e ocupa 1 espaço no inventário.",
         ],
     },
@@ -25,7 +25,7 @@ const VOCACOES = [
         historia:
             "Numa luta, o que mata não é a falta de força, é a falta de plano. Você descobriu isso observando o bicho, o terreno e o grupo ao mesmo tempo, e notando que ninguém mais estava fazendo essa conta. Alguém precisa decidir quem vai por onde, e você aprendeu a ser essa pessoa.",
         periciaTreinada: "Tática",
-        poder: [
+        habilidade: [
             "Cerco. Uma vez por combate, gastando 4 PD, você aprimora um teste de Tática. O teste passa a exigir uma ação padrão em vez de uma ação de movimento. Se for bem-sucedido, os ataques de cada jogador, o seu e os dos seus companheiros, somam ao dano a Inteligência de quem está atacando. (Ex: um aliado com 0 de Inteligência não ganha nada.)",
         ],
     },
@@ -35,7 +35,7 @@ const VOCACOES = [
         historia:
             "Você nunca vai ser o mais forte do grupo, e já aceitou isso. Em compensação, observou o bastante para aprender que todo ser vivo tem um lugar onde dói.",
         periciaTreinada: "Luta ou Pontaria",
-        poder: [
+        habilidade: [
             "Ponto fraco. Ao gastar 2 PD, você soma a sua Inteligência ao dano de um ataque. Essa soma acontece automaticamente, e de graça, se o ataque for um crítico.",
         ],
     },
@@ -45,7 +45,7 @@ const VOCACOES = [
         historia:
             "Enquanto os outros aprendiam truques, o seu corpo te ensinou outra coisa: aguentar. Você levou pancada, ficou de pé, devolveu com tudo e viu que funcionava. No seu mundo, o melhor plano continua sendo não cair.",
         periciaTreinada: "Luta",
-        poder: [
+        habilidade: [
             "Peso do corpo. Ao gastar 2 PD, você soma a sua Vitalidade ao dano de um ataque. Uma vez por cena, pode usar esta habilidade com 1 PV.",
         ],
     },
@@ -55,7 +55,7 @@ const VOCACOES = [
         historia:
             "Enfrentar um predador maior de frente é um jeito rápido de morrer, e você sempre soube disso. Então aprendeu a esperar: o instante em que o animal olha para o outro lado, o ponto que ficou sem proteção. Você não luta limpo. Luta para ganhar.",
         periciaTreinada: "Sorrateiridade",
-        poder: [
+        habilidade: [
             "Golpe de oportunidade. Ao realizar um ataque escondido, você pode gastar 2 PD para adicionar 1d6 ao dano.",
         ],
     },
@@ -65,7 +65,7 @@ const VOCACOES = [
         historia:
             "Sozinho, ninguém dura. Você viu grupos inteiros desmoronarem por falta de comida, mas viu outros se desfazerem por falta de ânimo. Foi aí que entendeu o seu papel: ser a razão pela qual os outros ainda acreditam que dá.",
         periciaTreinada: "Social",
-        poder: [
+        habilidade: [
             "Incentivo. Por 2 PD e uma ação padrão, você incentiva um aliado. Um aliado incentivado tem uma vantagem direta ao gastar PD em habilidades que:",
             "Exijam um teste: ganham +1d6 no teste.",
             "Causem dano: maximizam o dado de dano da habilidade (ex: ao incentivar um Oportunista, o 1d6 do Golpe de oportunidade vira 6).",
@@ -78,7 +78,7 @@ const VOCACOES = [
         historia:
             "Ninguém vivo viu o mundo antigo, mas você não consegue parar de querer entendê-lo. Placas desbotadas, pedaços de máquinas, histórias recontadas tantas vezes que viraram lenda: você junta tudo, como peças de um quebra-cabeça que ninguém mais se importa em montar. Um dia, uma dessas peças encaixou justamente quando era preciso e abriu uma porta que nada mais abria. Desde então, cada coisa que você aprende sobre aquele mundo é uma chance a mais de continuar vivo neste.",
         periciaTreinada: "Conhecimentos ancestrais",
-        poder: [
+        habilidade: [
             "Estalo. Ao gastar 2 PD em um teste de Conhecimentos ancestrais, você reduz a DT em 2, inclusive a do crítico (ex: um teste de DT 15 passa a ser DT 13; se tirar 18 no dado, você recebe os benefícios do crítico). Além disso, ao passar nesse teste, você ganha +2 em todas as perícias de Inteligência até o fim da cena.",
         ],
     },
@@ -88,7 +88,7 @@ const VOCACOES = [
         historia:
             "Por que os outros não se questionam o porquê de o ser humano não ter evoluído junto com os animais? Não conseguem admirar a beleza dessas criaturas? Mortais? Sim, porém foi isso que permitiu que elas dominassem o mundo. Você é estranho por invejar essa força? Por ter curiosidade de como é estar no topo da cadeia alimentar novamente? Talvez eles é que sejam os estranhos.",
         periciaTreinada: "Vontade",
-        poder: [
+        habilidade: [
             "Mordida assimiladora. Gastando 5 PD, você pode morder um alvo em distância corpo a corpo. Quem sabe o que acontece depois :)",
         ],
     },
@@ -112,17 +112,17 @@ function irParaModificadorStatus() {
     }
 }
 
-function montarBlocoPoder(poderLinhas) {
-    if (poderLinhas.length <= 1) {
-        return `<div class="vocacao-detalhe"><span class="vocacao-rotulo">Poder:</span>${poderLinhas[0]}</div>`;
+function montarBlocoHabilidade(habilidadeLinhas) {
+    if (habilidadeLinhas.length <= 1) {
+        return `<div class="vocacao-detalhe"><span class="vocacao-rotulo">Habilidade:</span>${habilidadeLinhas[0]}</div>`;
     }
 
-    const [cabeca, ...subitens] = poderLinhas;
+    const [cabeca, ...subitens] = habilidadeLinhas;
     const itensHtml = subitens.map((item) => `<li>${item}</li>`).join("");
 
     return `
         <div class="vocacao-detalhe">
-            <span class="vocacao-rotulo">Poder:</span>${cabeca}
+            <span class="vocacao-rotulo">Habilidade:</span>${cabeca}
             <ul class="vocacao-sublista">${itensHtml}</ul>
         </div>
     `;
@@ -189,7 +189,7 @@ function renderizarVocacoes() {
                 <div class="vocacao-detalhe">
                     <span class="vocacao-rotulo">Perícia treinada:</span>${voc.periciaTreinada}
                 </div>
-                ${montarBlocoPoder(voc.poder)}
+                ${montarBlocoHabilidade(voc.habilidade)}
             </div>
         `;
 

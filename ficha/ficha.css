@@ -2,6 +2,7 @@
     --fundo: #201f1f;
     --principal: #dcedea;
     --suporte: #2DBC94;
+    --tamanho-retrato: 6.75rem;
 
     --bs-bg-body: var(--fundo);
     --bs-fg-body: var(--principal);
@@ -24,21 +25,31 @@ body {
     margin-top: 0;
 }
 
+.faixa-identidade {
+    width: 100%;
+    padding: 1.5rem 1.25rem 0.5rem;
+}
+
 .grade-identidade {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1.5rem 2.25rem;
+    display: flex;
     align-items: center;
+    justify-content: flex-start;
+    gap: 2.25rem;
+    width: 100%;
 }
 
 /* Retrato */
+.retrato-bloco {
+    flex-shrink: 0;
+}
+
 .retrato-moldura {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 6.75rem;
-    height: 6.75rem;
+    width: var(--tamanho-retrato);
+    height: var(--tamanho-retrato);
     border-radius: 0.35rem;
     border: 1px solid color-mix(in srgb, var(--principal) 28%, transparent);
     background-color: color-mix(in srgb, var(--principal) 4%, transparent);
@@ -80,11 +91,92 @@ body {
     color: var(--suporte);
 }
 
-/* Campos em 2 colunas */
+/* ========== Bloco Condicional de Arquétipo ========== */
+
+.bloco-arquetipo-ficha {
+    --cor-arquetipo: #2DBC94;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: var(--tamanho-retrato);
+    height: var(--tamanho-retrato);
+    padding: 0.5rem;
+    border-radius: 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 28%, transparent);
+    background-color: color-mix(in srgb, var(--principal) 4%, transparent);
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.bloco-arquetipo-ficha[hidden] {
+    display: none;
+}
+
+.bloco-arquetipo-ficha.arquetipo-executor {
+    --cor-arquetipo: #d9383a;
+}
+
+.bloco-arquetipo-ficha.arquetipo-estrategista {
+    --cor-arquetipo: #3b82f6;
+}
+
+.bloco-arquetipo-ficha.arquetipo-vigilante {
+    --cor-arquetipo: #2DBC94;
+}
+
+.arquetipo-mecanica-rotulo {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+    color: color-mix(in srgb, var(--principal) 82%, transparent);
+}
+
+.arquetipo-bolinhas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    flex-wrap: wrap;
+}
+
+.bolinha-mecanica {
+    width: 1.15rem;
+    height: 1.15rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--cor-arquetipo) 80%, #ffffff 20%);
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.bolinha-mecanica:hover {
+    transform: scale(1.08);
+    background-color: color-mix(in srgb, var(--cor-arquetipo) 22%, transparent);
+}
+
+.bolinha-mecanica:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--cor-arquetipo) 65%, transparent);
+}
+
+.bolinha-mecanica.ativa {
+    background-color: var(--cor-arquetipo);
+    border-color: var(--cor-arquetipo);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--cor-arquetipo) 55%, transparent);
+}
+
+/* Campos em 2 colunas próximos ao bloco de arquétipo */
 .campos-identidade {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(13rem, 1fr));
     gap: 1.1rem 2.5rem;
+    flex: 1;
+    min-width: 0;
 }
 
 .campo-linha {
@@ -141,12 +233,17 @@ body {
         grid-template-columns: 1fr;
         padding: 0 0.75rem;
     }
+
+    .faixa-identidade {
+        padding: 1.25rem 0.75rem 0.5rem;
+    }
 }
 
 @media (max-width: 768px) {
     .grade-identidade {
-        grid-template-columns: 1fr;
-        justify-items: start;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
     }
 
     .campos-identidade {

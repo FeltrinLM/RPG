@@ -204,7 +204,7 @@
                 <div>
                     <h2 class="titulo-secao fw-bold text-uppercase mb-1">Vocação</h2>
                     <p class="texto-atributos fs-lg mb-0">
-                        Clique em uma vocação para ler sua história, perícia e poder. Use <strong>Escolher</strong> para definir.
+                        Clique em uma vocação para ler sua história, perícia e habilidade. Use <strong>Escolher</strong> para definir.
                     </p>
                 </div>
                 <span class="modificador-selecionado-badge" id="vocacao-status-atual">
@@ -241,28 +241,36 @@
 
     <section class="tab-pane" id="toques-finais" role="tabpanel" aria-labelledby="aba-toques-finais">
         <form id="form-toques-finais" class="toques-finais-form mt-5 pt-2" novalidate>
-            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
                 <div>
                     <h2 class="titulo-secao fw-bold text-uppercase mb-1">Toques finais</h2>
                     <p class="texto-atributos fs-lg mb-0">
                         Dê identidade ao seu personagem. Apenas o nome é obrigatório para concluir.
                     </p>
                 </div>
-                <span class="toques-obrigatorio-aviso">
-                    <span class="destaque-obrigatorio">*</span> Obrigatório
-                </span>
+
+                <!-- Botão Finalizar; as pendências abrem em um cartão logo abaixo dele -->
+                <div class="acao-finalizar">
+                    <button type="submit" class="btn-solid theme-primary btn-finalizar" id="btn-finalizar-ficha">
+                        Finalizar
+                    </button>
+                    <div class="alerta-pendencias" id="pendencias-finalizar" role="alert" aria-live="polite" hidden></div>
+                </div>
             </div>
 
-            <!-- Nome do personagem em destaque (único obrigatório) -->
-            <div class="campo-nome-destaque mb-4">
-                <label for="nome-personagem" class="form-label rotulo-nome-destaque">
-                    Nome do personagem <span class="destaque-obrigatorio" aria-hidden="true">*</span>
-                </label>
+            <!-- Nome do personagem (único obrigatório) -->
+            <div class="mb-4">
+                <div class="rotulo-com-aviso">
+                    <label for="nome-personagem" class="form-label rotulo-campo">Nome do personagem</label>
+                    <span class="toques-obrigatorio-aviso">
+                        <span class="destaque-obrigatorio" aria-hidden="true">*</span> Obrigatório
+                    </span>
+                </div>
                 <input
                         type="text"
                         id="nome-personagem"
                         name="nome"
-                        class="form-control input-nome-destaque"
+                        class="form-control campo-texto-rpg campo-nome"
                         placeholder="Ex.: Livinho, Fernanda, Lucia, Jason..."
                         required
                         autocomplete="off"
@@ -315,14 +323,6 @@
                             placeholder="além de sobreviver, qual é seu objetivo?"
                     ></textarea>
                 </div>
-            </div>
-
-            <!-- Botão fixo visível enquanto a aba Toques finais estiver aberta -->
-            <div class="barra-finalizar" id="barra-finalizar-toques">
-                <span class="status-finalizar" id="status-finalizar">Aguardando finalização</span>
-                <button type="submit" class="btn-solid theme-primary btn-finalizar" id="btn-finalizar-ficha">
-                    Finalizar
-                </button>
             </div>
         </form>
     </section>

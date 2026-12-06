@@ -42,6 +42,18 @@ let modificadorSelecionadoId = null;
 const containerCards = document.getElementById("cards-modificadores");
 const badgeAtual = document.getElementById("modificador-status-atual");
 
+function irParaToquesFinais() {
+    const abaToquesFinais = document.getElementById("aba-toques-finais");
+    if (!abaToquesFinais) return;
+
+    if (window.bootstrap?.Tab) {
+        const instancia = window.bootstrap.Tab.getOrCreateInstance(abaToquesFinais);
+        instancia.show();
+    } else {
+        abaToquesFinais.click();
+    }
+}
+
 function atualizarSelecaoVisual() {
     if (!containerCards) return;
 
@@ -98,9 +110,12 @@ function renderizarModificadores() {
         `;
 
         card.addEventListener("click", () => {
-            modificadorSelecionadoId =
-                modificadorSelecionadoId === mod.id ? null : mod.id;
+            const desmarcou = modificadorSelecionadoId === mod.id;
+            modificadorSelecionadoId = desmarcou ? null : mod.id;
             atualizarSelecaoVisual();
+
+            // Só avança ao selecionar; ao desmarcar, o usuário fica nesta aba
+            if (!desmarcou) irParaToquesFinais();
         });
 
         coluna.appendChild(card);

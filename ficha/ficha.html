@@ -46,7 +46,7 @@
 </svg>
 
 <section class="topo-ficha-identidade" aria-label="Identidade do personagem">
-    <div class="container py-4">
+    <div class="faixa-identidade">
         <div class="grade-identidade">
             <!-- Foto do personagem com troca interativa -->
             <div class="retrato-bloco">
@@ -64,6 +64,9 @@
                         class="visually-hidden"
                 >
             </div>
+
+            <!-- Controle condicional por arquétipo ao lado direito da foto -->
+            <div id="bloco-arquetipo-ficha" class="bloco-arquetipo-ficha" hidden></div>
 
             <!-- Campos do sistema Extinção -->
             <div class="campos-identidade">
@@ -83,7 +86,7 @@
                 </div>
 
                 <div class="campo-linha">
-                    <span class="campo-rotulo">Status</span>
+                    <span class="campo-rotulo">Modificador de Status</span>
                     <span class="campo-valor" id="campo-status">—</span>
                 </div>
             </div>

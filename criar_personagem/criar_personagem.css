@@ -306,176 +306,6 @@
     color: var(--suporte);
 }
 
-/* ========== Aba Toques finais ========== */
-
-.toques-finais-form {
-    padding-bottom: 5rem; /* espaço extra para não ficar escondido atrás da barra fixa */
-}
-
-.toques-obrigatorio-aviso {
-    font-size: 0.9rem;
-    color: color-mix(in srgb, var(--principal) 75%, transparent);
-}
-
-.destaque-obrigatorio {
-    color: var(--suporte);
-    font-weight: 700;
-}
-
-/* Nome em destaque */
-.campo-nome-destaque {
-    padding: 1.25rem 1.4rem;
-    border: 1px solid color-mix(in srgb, var(--suporte) 55%, var(--principal) 15%);
-    border-radius: 0.75rem;
-    background: linear-gradient(
-            135deg,
-            color-mix(in srgb, var(--suporte) 8%, transparent),
-            color-mix(in srgb, var(--principal) 3%, transparent)
-    );
-}
-
-.rotulo-nome-destaque {
-    color: var(--principal);
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
-}
-
-.input-nome-destaque {
-    background-color: color-mix(in srgb, var(--fundo) 85%, var(--principal) 5%);
-    border: 1px solid color-mix(in srgb, var(--principal) 40%, transparent);
-    border-radius: 0.5rem;
-    color: var(--principal);
-    font-size: 1.35rem;
-    font-weight: 600;
-    padding: 0.7rem 0.95rem;
-}
-
-.input-nome-destaque::placeholder,
-.campo-texto-rpg::placeholder {
-    color: color-mix(in srgb, var(--principal) 42%, transparent);
-    font-weight: 400;
-    font-size: 0.95rem;
-}
-
-.input-nome-destaque:focus,
-.campo-texto-rpg:focus {
-    background-color: color-mix(in srgb, var(--fundo) 80%, var(--suporte) 6%);
-    border-color: var(--suporte);
-    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--suporte) 22%, transparent);
-    color: var(--principal);
-    outline: none;
-}
-
-.input-nome-destaque.invalido {
-    border-color: #e06c75;
-    box-shadow: 0 0 0 0.2rem rgba(224, 108, 117, 0.2);
-}
-
-.mensagem-erro {
-    margin-top: 0.45rem;
-    min-height: 1.15rem;
-    font-size: 0.88rem;
-    color: #e06c75;
-}
-
-/* Campos narrativos */
-.rotulo-campo {
-    color: var(--principal);
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-}
-
-.campo-texto-rpg {
-    background-color: color-mix(in srgb, var(--principal) 3%, transparent);
-    border: 1px solid color-mix(in srgb, var(--principal) 28%, transparent);
-    border-radius: 0.6rem;
-    color: var(--principal);
-    font-size: 0.98rem;
-    line-height: 1.5;
-    padding: 0.75rem 0.9rem;
-    resize: vertical;
-    min-height: 6.5rem;
-}
-
-/* Botão Finalizar fixo no canto inferior direito apenas quando a aba estiver ativa */
-.barra-finalizar {
-    display: none;
-}
-
-#toques-finais.active .barra-finalizar {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    margin: 1.5rem;
-    z-index: 20;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding: 0.45rem 0.5rem 0.45rem 1rem;
-    border: 1px solid color-mix(in srgb, var(--principal) 25%, transparent);
-    border-radius: 999px;
-    background-color: color-mix(in srgb, var(--fundo) 92%, black);
-    backdrop-filter: blur(6px);
-}
-
-.status-finalizar {
-    font-size: 0.85rem;
-    color: color-mix(in srgb, var(--principal) 75%, transparent);
-}
-
-.status-finalizar.pronto {
-    color: var(--suporte);
-    font-weight: 600;
-}
-
-.btn-finalizar:hover {
-    filter: brightness(0.85);
-}
-
-.alerta-pendencias {
-    padding: 1rem 1.25rem;
-    border: 1px solid rgba(224, 108, 117, 0.55);
-    border-radius: 0.75rem;
-    background-color: rgba(224, 108, 117, 0.08);
-    color: var(--principal);
-}
-
-.alerta-pendencias-titulo {
-    font-weight: 700;
-    color: #e06c75;
-    margin-bottom: 0.45rem;
-}
-
-.alerta-pendencias-lista {
-    margin: 0;
-    padding-left: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-}
-
-.link-pendencia {
-    background: none;
-    border: none;
-    padding: 0;
-    color: var(--principal);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    font-size: 0.95rem;
-    cursor: pointer;
-    text-align: left;
-}
-
-.link-pendencia:hover {
-    color: var(--suporte);
-}
-
 /* ========== Aba Arquétipo ========== */
 
 #arquetipo > div {
@@ -800,5 +630,236 @@
 
     .card-vocacao-corpo {
         padding: 0.85rem 1rem 1.15rem 1rem;
+    }
+}
+
+/* ========== Aba Toques finais ========== */
+
+.toques-finais-form {
+    padding-bottom: 2rem;
+}
+
+.toques-obrigatorio-aviso {
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--principal) 75%, transparent);
+}
+
+.destaque-obrigatorio {
+    color: var(--suporte);
+    font-weight: 700;
+}
+
+/* Rótulo do nome, com o aviso de obrigatório ao lado */
+.rotulo-com-aviso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.rotulo-com-aviso .rotulo-campo {
+    margin-bottom: 0;
+}
+
+.campo-texto-rpg.campo-nome {
+    min-height: 0;
+    font-size: 1.05rem;
+    resize: none;
+}
+
+.campo-texto-rpg::placeholder {
+    color: color-mix(in srgb, var(--principal) 42%, transparent);
+    font-weight: 400;
+    font-size: 0.95rem;
+}
+
+.campo-texto-rpg:focus {
+    background-color: color-mix(in srgb, var(--fundo) 80%, var(--suporte) 6%);
+    border-color: var(--suporte);
+    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--suporte) 22%, transparent);
+    color: var(--principal);
+    outline: none;
+}
+
+.campo-texto-rpg.invalido {
+    border-color: #e06c75;
+    box-shadow: 0 0 0 0.2rem rgba(224, 108, 117, 0.2);
+}
+
+.mensagem-erro {
+    margin-top: 0.45rem;
+    min-height: 1.15rem;
+    font-size: 0.88rem;
+    color: #e06c75;
+}
+
+/* Campos narrativos */
+.rotulo-campo {
+    color: var(--principal);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.campo-texto-rpg {
+    background-color: color-mix(in srgb, var(--principal) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--principal) 28%, transparent);
+    border-radius: 0.6rem;
+    color: var(--principal);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    padding: 0.75rem 0.9rem;
+    resize: vertical;
+    min-height: 6.5rem;
+}
+
+/* Botão Finalizar, no topo da aba */
+.acao-finalizar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.btn-finalizar {
+    min-width: 11rem;
+    padding: 0.85rem 2.25rem;
+    border-radius: 0.6rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 0.4rem 1.1rem rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-finalizar:hover {
+    filter: brightness(0.85);
+    transform: translateY(-1px);
+    box-shadow: 0 0.55rem 1.3rem rgba(0, 0, 0, 0.45);
+}
+
+.btn-finalizar:active {
+    transform: none;
+}
+
+.btn-finalizar:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+}
+
+/* Pendências: cartão que abre sob o botão, sem empurrar o resto da página */
+.alerta-pendencias {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    z-index: 30;
+    width: min(24rem, 86vw);
+    padding: 0.85rem 0.9rem 0.7rem 1.1rem;
+    border: 1px solid rgba(224, 108, 117, 0.55);
+    border-radius: 0.75rem;
+    background-color: color-mix(in srgb, #e06c75 10%, var(--fundo));
+    color: var(--principal);
+    box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.45);
+}
+
+/* Setinha apontando para o botão */
+.alerta-pendencias::before {
+    content: "";
+    position: absolute;
+    top: -0.45rem;
+    right: 2.2rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: inherit;
+    border-top: 1px solid rgba(224, 108, 117, 0.55);
+    border-left: 1px solid rgba(224, 108, 117, 0.55);
+    transform: rotate(45deg);
+}
+
+.alerta-pendencias-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+}
+
+.alerta-pendencias-titulo {
+    font-weight: 700;
+    color: #e06c75;
+}
+
+.alerta-pendencias-fechar {
+    background: none;
+    border: none;
+    padding: 0 0.35rem;
+    border-radius: 0.35rem;
+    color: color-mix(in srgb, var(--principal) 70%, transparent);
+    font-size: 1.4rem;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.alerta-pendencias-fechar:hover {
+    color: var(--principal);
+    background-color: color-mix(in srgb, var(--principal) 10%, transparent);
+}
+
+.alerta-pendencias-lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.link-pendencia {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.4rem 0.5rem;
+    border: none;
+    border-radius: 0.4rem;
+    background: none;
+    color: var(--principal);
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.link-pendencia::after {
+    content: "→";
+    flex-shrink: 0;
+    opacity: 0.6;
+}
+
+.link-pendencia:hover,
+.link-pendencia:focus-visible {
+    background-color: color-mix(in srgb, var(--principal) 10%, transparent);
+    color: var(--suporte);
+}
+
+@media (max-width: 576px) {
+    .acao-finalizar {
+        width: 100%;
+    }
+
+    .btn-finalizar {
+        width: 100%;
+    }
+
+    .alerta-pendencias {
+        width: 100%;
+    }
+
+    .alerta-pendencias::before {
+        right: 50%;
+        margin-right: -0.4rem;
     }
 }

@@ -10,6 +10,59 @@
     gap: 1.35rem;
 }
 
+.topo-coluna-atributos {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: -0.75rem;
+    z-index: 5;
+}
+
+.btn-editar-atributos {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 22%, transparent);
+    background-color: color-mix(in srgb, var(--fundo) 85%, black);
+    color: color-mix(in srgb, var(--principal) 85%, transparent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-editar-atributos:hover,
+.btn-editar-atributos:focus-visible {
+    outline: none;
+    border-color: var(--principal);
+    color: #ffffff;
+    background-color: color-mix(in srgb, var(--principal) 10%, var(--fundo));
+}
+
+.icone-acao-atributo {
+    width: 1rem;
+    height: 1rem;
+}
+
+.btn-editar-atributos .icone-confirmar {
+    display: none;
+}
+
+.coluna-atributos.editando-atributos .btn-editar-atributos .icone-lapis {
+    display: none;
+}
+
+.coluna-atributos.editando-atributos .btn-editar-atributos .icone-confirmar {
+    display: block;
+    color: #ffffff;
+}
+
+.coluna-atributos.editando-atributos .btn-editar-atributos {
+    border-color: var(--principal);
+    background-color: color-mix(in srgb, var(--principal) 18%, var(--fundo));
+}
+
 .roda-ficha-wrapper {
     display: flex;
     align-items: flex-start;
@@ -26,7 +79,6 @@
     aspect-ratio: 1 / 1;
     color: #ffffff;
     container-type: inline-size;
-    filter: url(#traco-ouroboros);
 }
 
 .roda-ficha .ouroboros {
@@ -59,20 +111,23 @@
     transform: translate(-50%, -50%);
     width: var(--tamanho);
     aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    border: 3px solid #ffffff;
-    background-color: var(--fundo);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 0.15rem;
     line-height: 1;
 }
 
-.roda-ficha .atributo-linha {
-    width: 42%;
-    border-top: 1.5px solid #ffffff;
-    margin: 0.2rem 0;
+.roda-ficha .atributo > div {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    background-color: var(--fundo);
+    filter: url(#traco-atributos);
+    z-index: 0;
+    pointer-events: none;
 }
 
 .roda-ficha .atributo-agi { --angulo: -90deg; }   /* em cima */
@@ -82,14 +137,38 @@
 .roda-ficha .atributo-for { --angulo: 198deg; }   /* esquerda, em cima */
 
 .roda-ficha .atributo-valor {
+    position: relative;
+    z-index: 1;
     font-size: 8.5cqi;
     font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    min-width: 1.2ch;
+    text-align: center;
+}
+
+.coluna-atributos.editando-atributos .roda-ficha .atributo-valor {
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+    text-decoration-thickness: 2px;
+    cursor: text;
+    outline: none;
+    border-radius: 0.2rem;
+    padding: 0 0.15em;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.coluna-atributos.editando-atributos .roda-ficha .atributo-valor:focus {
+    background-color: rgba(255, 255, 255, 0.16);
 }
 
 .roda-ficha .atributo-nome {
+    position: relative;
+    z-index: 1;
     font-size: 2.7cqi;
     font-weight: 700;
     text-transform: uppercase;
+    pointer-events: none;
 }
 
 /* ========== Status de Combate (Nível, Defesa, Vida e Determinação) ========== */
@@ -370,23 +449,22 @@
     border: 1px solid color-mix(in srgb, var(--principal) 22%, transparent);
     background-color: color-mix(in srgb, var(--fundo) 70%, black);
     overflow: hidden;
-}
-
-.barra-vida-temp .barra-trilho {
-    --cor-barra: color-mix(in srgb, #b92b27 42%, var(--principal) 38%);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .barra-determinacao .barra-trilho {
     --cor-barra: var(--suporte);
 }
 
-.barra-determinacao-temp .barra-trilho {
-    --cor-barra: color-mix(in srgb, var(--suporte) 48%, var(--principal) 32%);
-}
-
 .barra-temporaria .barra-trilho {
+    --cor-barra: color-mix(in srgb, #c9a646 58%, var(--fundo) 42%);
     border-style: solid;
     border-color: color-mix(in srgb, var(--principal) 28%, transparent);
+}
+
+.barra-temporaria.tem-valor .barra-trilho {
+    background-color: #facd47;
+    border-color: color-mix(in srgb, #d8b75a 55%, transparent);
 }
 
 .barra-preenchimento {
@@ -394,7 +472,7 @@
     inset: 0 auto 0 0;
     width: 0%;
     background-color: var(--cor-barra);
-    transition: width 0.16s ease;
+    transition: width 0.16s ease, background-color 0.18s ease;
     pointer-events: none;
 }
 
@@ -410,8 +488,8 @@
 }
 
 .barra-temporaria .barra-controles {
-    padding: 0 0.25rem;
-    gap: 0.05rem;
+    padding: 0 0.35rem;
+    gap: 0.1rem;
 }
 
 .grupo-botoes-esq,
@@ -434,8 +512,8 @@
 }
 
 .barra-temporaria .btn-recurso {
-    font-size: 0.85rem;
-    padding: 0.1rem 0.14rem;
+    font-size: 0.92rem;
+    padding: 0.12rem 0.2rem;
 }
 
 .btn-recurso:hover {
@@ -472,8 +550,8 @@
 }
 
 .barra-temporaria .input-recurso {
-    width: 1.5rem;
-    font-size: 0.76rem;
+    width: 2.35rem;
+    font-size: 0.86rem;
 }
 
 .input-recurso::-webkit-outer-spin-button,
@@ -495,10 +573,6 @@
     color: rgba(255, 255, 255, 0.85);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
     user-select: none;
-}
-
-.barra-temporaria .barra-separador {
-    font-size: 0.72rem;
 }
 
 @media (max-width: 992px) {

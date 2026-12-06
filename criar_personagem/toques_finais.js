@@ -14,7 +14,8 @@ const inputPersonalidade = document.getElementById("personalidade-personagem");
 const inputHistorico = document.getElementById("historico-personagem");
 const inputObjetivo = document.getElementById("objetivo-personagem");
 const erroNome = document.getElementById("erro-nome-personagem");
-const statusFinalizar = document.getElementById("status-finalizar");
+const btnFinalizar = document.getElementById("btn-finalizar-ficha");
+const caixaPendencias = document.getElementById("pendencias-finalizar");
 
 const toquesFinaisDados = {
     nome: "",
@@ -23,28 +24,6 @@ const toquesFinaisDados = {
     historico: "",
     objetivo: "",
 };
-
-let caixaPendencias = document.getElementById("pendencias-finalizar");
-
-function garantirCaixaPendencias() {
-    if (caixaPendencias || !formToquesFinais) return caixaPendencias;
-
-    caixaPendencias = document.createElement("div");
-    caixaPendencias.id = "pendencias-finalizar";
-    caixaPendencias.className = "alerta-pendencias mt-4";
-    caixaPendencias.setAttribute("role", "alert");
-    caixaPendencias.setAttribute("aria-live", "polite");
-    caixaPendencias.hidden = true;
-
-    const barra = document.getElementById("barra-finalizar-toques");
-    if (barra) {
-        formToquesFinais.insertBefore(caixaPendencias, barra);
-    } else {
-        formToquesFinais.appendChild(caixaPendencias);
-    }
-
-    return caixaPendencias;
-}
 
 function irParaPendencia(pendencia) {
     if (pendencia.abaId) {
@@ -65,13 +44,18 @@ function irParaPendencia(pendencia) {
     }
 }
 
+function fecharPendencias() {
+    if (!caixaPendencias) return;
+
+    caixaPendencias.hidden = true;
+    caixaPendencias.innerHTML = "";
+}
+
 function renderizarPendencias(pendencias) {
-    const caixa = garantirCaixaPendencias();
-    if (!caixa) return;
+    if (!caixaPendencias) return;
 
     if (!pendencias.length) {
-        caixa.hidden = true;
-        caixa.innerHTML = "";
+        fecharPendencias();
         return;
     }
 
@@ -86,20 +70,44 @@ function renderizarPendencias(pendencias) {
         )
         .join("");
 
-    caixa.innerHTML = `
-        <div class="alerta-pendencias-titulo">Não é possível finalizar ainda. Falta:</div>
+    caixaPendencias.innerHTML = `
+        <div class="alerta-pendencias-cabecalho">
+            <div class="alerta-pendencias-titulo">Falta para finalizar</div>
+            <button type="button" class="alerta-pendencias-fechar" aria-label="Fechar">×</button>
+        </div>
         <ul class="alerta-pendencias-lista">${itensHtml}</ul>
     `;
-    caixa.hidden = false;
+    caixaPendencias.hidden = false;
 
-    caixa.querySelectorAll(".link-pendencia").forEach((btn) => {
+    caixaPendencias.querySelector(".alerta-pendencias-fechar")?.addEventListener("click", fecharPendencias);
+
+    caixaPendencias.querySelectorAll(".link-pendencia").forEach((btn) => {
         btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.idx);
-            const alvo = pendencias[idx];
+            const alvo = pendencias[Number(btn.dataset.idx)];
+            fecharPendencias();
             if (alvo) irParaPendencia(alvo);
         });
     });
 }
+
+// Com o cartão aberto, a lista acompanha o que o usuário vai preenchendo
+function atualizarPendenciasAbertas() {
+    if (!caixaPendencias || caixaPendencias.hidden) return;
+
+    renderizarPendencias(validarFichaParaFinalizar().pendencias);
+}
+
+// Fecha ao apertar Esc ou clicar fora do botão e do cartão
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") fecharPendencias();
+});
+
+document.addEventListener("click", (event) => {
+    if (!caixaPendencias || caixaPendencias.hidden) return;
+    if (event.target.closest(".acao-finalizar")) return;
+
+    fecharPendencias();
+});
 
 function limparErroNome() {
     if (inputNome) {
@@ -155,6 +163,9 @@ restaurarRascunhoToquesFinais();
     campo?.addEventListener("input", sincronizarRascunho);
 });
 
+// Registrado depois do salvamento do rascunho, para a validação já ver o nome digitado
+inputNome?.addEventListener("input", atualizarPendenciasAbertas);
+
 formToquesFinais?.addEventListener("submit", (event) => {
     event.preventDefault();
     sincronizarRascunho();
@@ -169,19 +180,15 @@ formToquesFinais?.addEventListener("submit", (event) => {
 
     if (!resultado.valida) {
         renderizarPendencias(resultado.pendencias);
-        if (statusFinalizar) {
-            statusFinalizar.textContent = `${resultado.pendencias.length} pendência(s)`;
-            statusFinalizar.classList.remove("pronto");
-        }
         return;
     }
 
     renderizarPendencias([]);
     salvarFichaFinalNoCache(resultado.ficha);
 
-    if (statusFinalizar) {
-        statusFinalizar.textContent = "Ficha salva! Redirecionando...";
-        statusFinalizar.classList.add("pronto");
+    if (btnFinalizar) {
+        btnFinalizar.disabled = true;
+        btnFinalizar.textContent = "Ficha salva!";
     }
 
     window.location.href = URL_PAGINA_FICHA;

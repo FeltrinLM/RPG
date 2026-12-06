@@ -1,37 +1,69 @@
 <aside class="coluna-atributos" aria-label="Atributos do personagem">
+    <div class="topo-coluna-atributos">
+        <button
+                type="button"
+                class="btn-editar-atributos"
+                id="btn-editar-atributos"
+                aria-label="Editar atributos"
+                aria-pressed="false"
+                title="Editar atributos"
+        >
+            <svg viewBox="0 0 24 24" class="icone-acao-atributo icone-lapis" aria-hidden="true">
+                <path
+                        d="M16.862 3.487a2.1 2.1 0 1 1 2.97 2.97L8.25 18.04l-4.242 1.272 1.272-4.242L16.862 3.487Z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                />
+            </svg>
+            <svg viewBox="0 0 24 24" class="icone-acao-atributo icone-confirmar" aria-hidden="true">
+                <path
+                        d="M5 12.5 10 17.5 19.5 7"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                />
+            </svg>
+        </button>
+    </div>
+
     <div class="roda-ficha-wrapper">
         <div class="roda roda-ficha" id="roda-atributos-ficha">
             <img src="../../imagens/Ouroboros.png" alt="" class="ouroboros">
 
             <div class="roda-titulo">Atributos</div>
 
-            <div class="atributo atributo-agi" data-atributo="agi">
+            <div class="atributo atributo-agi" data-atributo="agi" data-sigla="DES">
+                <div></div>
                 <span class="atributo-valor" id="ficha-valor-agi">0</span>
-                <span class="atributo-linha"></span>
                 <span class="atributo-nome">Destreza</span>
             </div>
 
-            <div class="atributo atributo-int" data-atributo="int">
+            <div class="atributo atributo-int" data-atributo="int" data-sigla="INT">
+                <div></div>
                 <span class="atributo-valor" id="ficha-valor-int">0</span>
-                <span class="atributo-linha"></span>
                 <span class="atributo-nome">Inteligência</span>
             </div>
 
-            <div class="atributo atributo-vig" data-atributo="vig">
+            <div class="atributo atributo-vig" data-atributo="vig" data-sigla="VIT">
+                <div></div>
                 <span class="atributo-valor" id="ficha-valor-vig">0</span>
-                <span class="atributo-linha"></span>
                 <span class="atributo-nome">Vitalidade</span>
             </div>
 
-            <div class="atributo atributo-pre" data-atributo="pre">
+            <div class="atributo atributo-pre" data-atributo="pre" data-sigla="PRE">
+                <div></div>
                 <span class="atributo-valor" id="ficha-valor-pre">0</span>
-                <span class="atributo-linha"></span>
                 <span class="atributo-nome">Presença</span>
             </div>
 
-            <div class="atributo atributo-for" data-atributo="for">
+            <div class="atributo atributo-for" data-atributo="for" data-sigla="FOR">
+                <div></div>
                 <span class="atributo-valor" id="ficha-valor-for">0</span>
-                <span class="atributo-linha"></span>
                 <span class="atributo-nome">Força</span>
             </div>
         </div>
@@ -147,16 +179,7 @@
                                     id="ficha-vidaTemp-atual"
                                     min="0"
                                     value="0"
-                                    aria-label="Vida temporária atual"
-                            >
-                            <span class="barra-separador">/</span>
-                            <input
-                                    type="number"
-                                    class="input-recurso"
-                                    id="ficha-vidaTemp-max"
-                                    min="0"
-                                    value="0"
-                                    aria-label="Vida temporária máxima"
+                                    aria-label="Vida temporária"
                             >
                         </div>
 
@@ -220,16 +243,7 @@
                                     id="ficha-determinacaoTemp-atual"
                                     min="0"
                                     value="0"
-                                    aria-label="Determinação temporária atual"
-                            >
-                            <span class="barra-separador">/</span>
-                            <input
-                                    type="number"
-                                    class="input-recurso"
-                                    id="ficha-determinacaoTemp-max"
-                                    min="0"
-                                    value="0"
-                                    aria-label="Determinação temporária máxima"
+                                    aria-label="Determinação temporária"
                             >
                         </div>
 
