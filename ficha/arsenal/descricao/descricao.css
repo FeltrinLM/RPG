@@ -1,0 +1,36 @@
+/* arsenal/descricao/descricao.css */
+.descricao-campos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.descricao-campo label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.descricao-campo textarea {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    border: 1px solid #333;
+    border-radius: 0.25rem;
+    background-color: #1e1e1e;
+    color: #fff;
+    color-scheme: dark;
+    font: inherit;
+    line-height: 1.2;
+    resize: none;
+    overflow: hidden;
+}
+
+.descricao-campo textarea:focus {
+    outline: none;
+    border-color: #666;
+}

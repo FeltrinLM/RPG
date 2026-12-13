@@ -1,0 +1,258 @@
+/* arsenal/inventario/inventario.css */
+.inventario-espacos {
+    margin-bottom: 0.85rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 14%, transparent);
+    background-color: color-mix(in srgb, var(--principal) 3%, transparent);
+}
+
+.inventario-espacos-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.inventario-espacos-titulo {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--principal) 75%, transparent);
+}
+
+.inventario-espacos-contador {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--principal);
+}
+
+.inventario-espacos-contador.excedido {
+    color: #e06c75;
+}
+
+.inventario-espacos-grade {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    max-height: 7.5rem;
+    overflow-y: auto;
+    padding-right: 0.15rem;
+    color-scheme: dark;
+    scrollbar-width: thin;
+}
+
+.slot-inventario {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: 0 0 1.15rem;
+    border-radius: 0.22rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 32%, transparent);
+    background-color: transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.slot-inventario.preenchido {
+    border-color: var(--suporte);
+    background-color: var(--suporte);
+}
+
+.slot-inventario.excedente {
+    border-color: #e06c75;
+    background-color: color-mix(in srgb, #e06c75 75%, transparent);
+}
+
+.inventario-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.btn-inventario-acao {
+    padding: 0.3rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: filter 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-inventario-acao.destaque {
+    border-color: var(--suporte);
+    background-color: var(--suporte);
+    color: var(--fundo);
+}
+
+.btn-inventario-acao.destaque:hover {
+    filter: brightness(1.12);
+}
+
+.btn-inventario-acao.discreto {
+    border-color: color-mix(in srgb, var(--principal) 28%, transparent);
+    background: none;
+    color: color-mix(in srgb, var(--principal) 75%, transparent);
+}
+
+.btn-inventario-acao.discreto:hover {
+    border-color: color-mix(in srgb, var(--principal) 55%, transparent);
+    color: var(--principal);
+}
+
+.btn-inventario-acao:focus-visible {
+    outline: 2px solid var(--principal);
+    outline-offset: 2px;
+}
+
+.inventario-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.inventario-vazio {
+    padding: 0.75rem 0;
+    font-size: 0.9rem;
+    text-align: center;
+    color: color-mix(in srgb, var(--principal) 55%, transparent);
+}
+
+.catalogo-modal-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.catalogo-modal-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 16%, transparent);
+    background-color: color-mix(in srgb, var(--principal) 3%, transparent);
+}
+
+.catalogo-modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.catalogo-modal-titulo {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--principal);
+}
+
+.catalogo-modal-meta {
+    font-size: 0.78rem;
+    color: color-mix(in srgb, var(--principal) 60%, transparent);
+}
+
+.catalogo-modal-descricao {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    white-space: pre-line;
+    color: color-mix(in srgb, var(--principal) 82%, transparent);
+}
+
+/* Adicione ao final de arsenal/inventario/inventario.css */
+.form-criar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.form-criar-item-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form-criar-item-campo label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--principal) 85%, transparent);
+}
+
+.form-criar-item-rodape {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+/* Filtros de categoria dentro do modal de adicionar item */
+.catalogo-modal-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--principal) 12%, transparent);
+}
+
+.btn-filtro-categoria {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--principal) 22%, transparent);
+    background: transparent;
+    color: color-mix(in srgb, var(--principal) 75%, transparent);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-filtro-categoria:hover {
+    border-color: color-mix(in srgb, var(--principal) 48%, transparent);
+    color: var(--principal);
+}
+
+.btn-filtro-categoria.ativa {
+    border-color: var(--suporte);
+    background-color: var(--suporte);
+    color: var(--fundo);
+}
+
+.btn-filtro-categoria:focus-visible {
+    outline: 2px solid var(--principal);
+    outline-offset: 2px;
+}
+/* Barra de pesquisa limitada à categoria ativa dentro do modal */
+.catalogo-modal-busca-wrap {
+    margin-bottom: 0.75rem;
+}
+
+.catalogo-modal-busca {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.4rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 22%, transparent);
+    background-color: #1e1e1e;
+    color: #fff;
+    color-scheme: dark;
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+.catalogo-modal-busca::placeholder {
+    color: color-mix(in srgb, var(--principal) 45%, transparent);
+}
+
+.catalogo-modal-busca:focus {
+    outline: none;
+    border-color: var(--suporte);
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "item-espada",
+    "nome": "Espada",
+    "categoria": "Combate corpo a corpo",
+    "espacos": 1,
+    "quantidade": 1,
+    "descricao": "• Atributo utilizado: Força\n• Alcance: Corpo a corpo\n• Dano base: 1d8\n• Crítico: Resultado natural de 19 ou 20"
+  },
+  {
+    "id": "item-lanca",
+    "nome": "Lança",
+    "categoria": "Combate corpo a corpo",
+    "espacos": 1,
+    "quantidade": 1,
+    "descricao": "• Atributo utilizado: Destreza ou Força\n• Alcance: Curto\n• Dano base: 1d6\n• Crítico: Resultado natural de 19 ou 20\n• Estocada: No 1º turno de combate, ao gastar 2 PD logo após uma ação de movimento, adiciona +1d6 de dano ao ataque."
+  },
+  {
+    "id": "item-machado",
+    "nome": "Machado",
+    "categoria": "Combate corpo a corpo",
+    "espacos": 2,
+    "quantidade": 1,
+    "descricao": "• Atributo utilizado: Força\n• Alcance: Corpo a corpo\n• Dano base: 1d10\n• Crítico: Resultado natural de 19 ou 20\n• Especial: Exige no mínimo 2 de Força. Sofre penalidade de -2 no ataque, reduzida a cada ponto de Força acima de 2; com 4 de Força, não há penalidade."
+  },
+  {
+    "id": "item-foice",
+    "nome": "Foice",
+    "categoria": "Combate corpo a corpo",
+    "espacos": 1,
+    "quantidade": 1,
+    "descricao": "• Atributo utilizado: Destreza ou Força\n• Alcance: Corpo a corpo\n• Dano base: 1d6\n• Crítico: Resultado natural de 18, 19 ou 20\n• Sangramento: Ao gastar 1 PD, se o alvo falhar em um teste de Fortitude (DT igual ao ataque), abre uma ferida que causa 1d4 de dano por 1d4 rodadas. Não acumula, mas pode ser reiniciado antes de terminar."
+  },
+  {
+    "id": "item-arco",
+    "nome": "Arco",
+    "categoria": "Combate a distância",
+    "espacos": 1,
+    "quantidade": 1,
+    "descricao": "• Atributo utilizado: Destreza\n• Alcance: Médio\n• Dano base: 1d6\n• Crítico: Resultado natural de 18, 19 ou 20\n• Mirar: Usar uma ação de movimento para mirar aumenta o alcance máximo para Longo e concede +1d4 no teste de ataque."
+  },
+  {
+    "id": "item-funda",
+    "nome": "Funda",
+    "categoria": "Combate a distância",
+    "espacos": 1,
+    "quantidade": 1,
+    "descricao": "• Atributo utilizado: Força\n• Alcance: Médio\n• Dano base: 1d6\n• Crítico: Resultado natural de 19 ou 20\n• Munição prática: Encontra com facilidade pedras e materiais para usar como munição."
+  },
+  {
+    "id": "item-estilingue",
+    "nome": "Estilingue",
+    "categoria": "Combate a distância",
+    "espacos": 0,
+    "quantidade": 1,
+    "descricao": "• Atributo utilizado: Destreza\n• Alcance: Médio\n• Dano base: 1d4\n• Crítico: Resultado natural de 19 ou 20\n• Munição ilimitada: Encontra facilmente pedras e materiais para munição sem ocupar espaço no inventário."
+  },
+  {
+    "id": "item-suprimento",
+    "nome": "Suprimento",
+    "categoria": "Suprimentos",
+    "espacos": 1,
+    "quantidade": 1,
+    "descricao": "• Garante o suprimento mínimo de uma pessoa por 1 dia."
+  },
+  {
+    "id": "item-mochila-tatica",
+    "nome": "Mochila tática",
+    "categoria": "Equipamento",
+    "espacos": 0,
+    "quantidade": 1,
+    "descricao": "• Adiciona +2 espaços ao inventário."
+  },
+  {
+    "id": "item-suprimento-medico",
+    "nome": "Suprimento médico",
+    "categoria": "Suprimentos",
+    "espacos": 1,
+    "quantidade": 1,
+    "descricao": "• Ao ser consumido, cura 1d6 pontos de vida de quem o utilizar."
+  },
+  {
+    "id": "item-pele-grossa-de-animal",
+    "nome": "Pele grossa de animal",
+    "categoria": "Proteção",
+    "espacos": 1,
+    "quantidade": 1,
+    "descricao": "• Ao vestir, a Defesa deixa de ser calculada pela Destreza e passa a receber +3 na Defesa."
+  }
+]

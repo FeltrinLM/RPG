@@ -1,0 +1,226 @@
+[
+  {
+    "id": "hab-postura-defensiva",
+    "nome": "Postura defensiva",
+    "tipo": "Habilidades",
+    "categoria": "Combate corpo a corpo",
+    "descricao": "• No final da rodada, você pode gastar 2 PD para aumentar em +2 a sua Defesa (CA) e realizar um ataque de oportunidade caso um inimigo se mova para perto de você."
+  },
+  {
+    "id": "hab-contra-ataque",
+    "nome": "Contra-ataque",
+    "tipo": "Habilidades",
+    "categoria": "Combate corpo a corpo",
+    "descricao": "• Ao ser alvo de um ataque corpo a corpo, você pode gastar 4 PD para realizar um contra-ataque contra o atacante."
+  },
+  {
+    "id": "hab-ataque-especial",
+    "nome": "Ataque especial",
+    "tipo": "Habilidades",
+    "categoria": "Combate geral",
+    "descricao": "• Ao realizar um ataque, você pode gastar 2 PD para adicionar +1d6 à rolagem de ataque."
+  },
+  {
+    "id": "hab-ataque-poderoso",
+    "nome": "Ataque poderoso",
+    "tipo": "Habilidades",
+    "categoria": "Combate geral",
+    "descricao": "• Ao realizar um ataque, você pode gastar 2 PD para adicionar +1d6 à rolagem de dano."
+  },
+  {
+    "id": "hab-ataque-letal",
+    "nome": "Ataque letal",
+    "tipo": "Habilidades",
+    "categoria": "Combate geral",
+    "descricao": "• Ao acertar um ataque, você pode gastar 4 PD para ativar um dos efeitos abaixo:\n• Amplo: O ataque pode atingir um alvo adicional dentro do seu alcance e adjacente ao alvo original, usando o mesmo teste de ataque para ambos.\n• Perfurante: Ignora até 5 pontos de resistência a dano de qualquer tipo do alvo.\n• Dilacerador (uso único por alvo): Se o alvo falhar em um teste de Fortitude, abre uma ferida que causa 2d6 de dano por 1d6 rodadas e reduz a Fortitude do alvo em 1 pelo resto da cena (sem alterar a vida atual do alvo)."
+  },
+  {
+    "id": "hab-oculto-e-veloz",
+    "nome": "Oculto e veloz",
+    "tipo": "Habilidades",
+    "categoria": "Combate geral",
+    "descricao": "• Você pode sacar ou guardar itens como uma ação livre, em vez de uma ação de movimento.\n• Independentemente do tamanho, suas armas são consideradas ocultas."
+  },
+  {
+    "id": "hab-combate-de-qualidade",
+    "nome": "Combate de qualidade",
+    "tipo": "Habilidades",
+    "categoria": "Combate geral",
+    "descricao": "• O dano das suas armas é convertido em dados menores equivalentes (mínimo de 1d8; ex.: 1d8 vira 2d4 e 1d10 vira 1d6 + 1d4).\n• Ao rolar 1 em um dado de dano, você pode rolar esse dado novamente uma vez.\n• Se um dado de dano rolar seu valor máximo, você pode rolar mais um dado do mesmo tipo uma única vez por ataque."
+  },
+  {
+    "id": "hab-aposta-na-mira",
+    "nome": "Aposta na mira",
+    "tipo": "Habilidades",
+    "categoria": "Combate a distancia",
+    "descricao": "• Ao fazer um ataque à distância, você pode gastar 2 PD para mirar em um ponto vital com penalidade de -2 no teste de ataque.\n• Se acertar, o dano inicial do ataque é dobrado."
+  },
+  {
+    "id": "hab-disparo-letal",
+    "nome": "Disparo letal",
+    "tipo": "Habilidades",
+    "categoria": "Combate a distancia",
+    "descricao": "• Ao executar a ação Mirar, você pode gastar 2 PD para aumentar em +2 a margem de ameaça do próximo ataque realizado até o fim do seu próximo turno."
+  },
+  {
+    "id": "hab-corrente-de-disparos",
+    "nome": "Corrente de disparos",
+    "tipo": "Habilidades",
+    "categoria": "Combate a distancia",
+    "descricao": "• Sempre que acertar um ataque com arma à distância, você pode realizar outro ataque com a mesma arma contra o mesmo alvo pagando 4 PD e sofrendo penalidade cumulativa de -2 no teste de ataque por ataque já feito no turno.\n• Exemplo: 1º ataque extra custa 4 PD (-2 no teste); se acertar, o 2º ataque extra custa mais 8 PD (-4 no teste) e assim por diante até errar."
+  },
+  {
+    "id": "hab-sentido-tatico",
+    "nome": "Sentido tático",
+    "tipo": "Habilidades",
+    "categoria": "Defesa",
+    "descricao": "• Você pode gastar uma ação de movimento e 2 PD para analisar o ambiente, recebendo bônus igual ao seu Intelecto na Defesa e em testes de resistência até o final da cena."
+  },
+  {
+    "id": "hab-aproveitamento-do-equipamento",
+    "nome": "Aproveitamento do equipamento",
+    "tipo": "Habilidades",
+    "categoria": "Defesa",
+    "descricao": "• Enquanto estiver usando uma armadura, você recebe +2 de resistência a dano."
+  },
+  {
+    "id": "hab-casca-grossa",
+    "nome": "Casca Grossa",
+    "tipo": "Habilidades",
+    "categoria": "Defesa",
+    "descricao": "• Ao sofrer um ataque, você pode gastar 2 PD para reduzir o dano recebido em 5 pontos."
+  },
+  {
+    "id": "hab-eu-ainda-estou-de-pe",
+    "nome": "Eu ainda estou de pé",
+    "tipo": "Habilidades",
+    "categoria": "Defesa",
+    "descricao": "• Uma vez por cena, você pode gastar 5 PD para tentar se levantar por conta própria."
+  },
+  {
+    "id": "hab-autoconsciencia",
+    "nome": "Autoconsciência",
+    "tipo": "Habilidades",
+    "categoria": "Defesa",
+    "descricao": "• Uma vez por cena, você pode gastar 5 PD para tentar se acalmar por conta própria."
+  },
+  {
+    "id": "hab-preparado-mentalmente",
+    "nome": "Preparado mentalmente",
+    "tipo": "Habilidades",
+    "categoria": "Defesa",
+    "descricao": "• Você recebe resistência a dano nos seus PD igual ao seu Intelecto ou Presença."
+  },
+  {
+    "id": "hab-imparavel",
+    "nome": "Imparável",
+    "tipo": "Habilidades",
+    "categoria": "Defesa",
+    "descricao": "• Enquanto estiver morrendo, você pode gastar 5 PD para ganhar uma ação padrão ou de movimento, sem poder usá-la para tentar se levantar.\n• As regras normais de morrendo continuam valendo."
+  },
+  {
+    "id": "hab-sanidade-inquebravel",
+    "nome": "Sanidade inquebrável",
+    "tipo": "Habilidades",
+    "categoria": "Defesa",
+    "descricao": "• Enquanto estiver enlouquecendo, você pode gastar 5 PD para ganhar uma ação padrão ou de movimento, sem poder usá-la para tentar se acalmar.\n• As regras normais de enlouquecendo continuam valendo."
+  },
+  {
+    "id": "hab-vai-uma-carninha-ai",
+    "nome": "Vai uma carninha aí?",
+    "tipo": "Habilidades",
+    "categoria": "Suporte",
+    "descricao": "• Sobre o cadáver de uma criatura, você pode gastar 4 PD para preparar a carne como suprimento.\n• Se passar no teste de preparo com perfeição, preserva as qualidades do animal: quem consumir a carne ganha uma habilidade aleatória da criatura até o fim da cena."
+  },
+  {
+    "id": "hab-acalentar",
+    "nome": "Acalentar",
+    "tipo": "Habilidades",
+    "categoria": "Suporte",
+    "descricao": "• Ao acalmar um aliado, você e ele recuperam uma quantidade de PD igual à sua Presença."
+  },
+  {
+    "id": "hab-inspirar-confianca",
+    "nome": "Inspirar confiança",
+    "tipo": "Habilidades",
+    "categoria": "Suporte",
+    "descricao": "• Você pode gastar 4 PD para permitir que um aliado role novamente um teste uma única vez."
+  },
+  {
+    "id": "hab-cai-dentro",
+    "nome": "Cai dentro",
+    "tipo": "Habilidades",
+    "categoria": "Suporte",
+    "descricao": "• Sempre que um oponente atacar um aliado, você pode gastar 3 PD para obrigá-lo a fazer um teste de Vontade (DT Vig).\n• Se falhar, o ataque é redirecionado para você.\n• Exige que você possa ser atacado e esteja dentro do alcance do ataque (adjacente em corpo a corpo ou dentro do alcance da arma à distância).\n• Um oponente que passar no teste de Vontade fica imune a este poder até o fim da cena."
+  },
+  {
+    "id": "hab-paramedico",
+    "nome": "Paramédico",
+    "tipo": "Habilidades",
+    "categoria": "Suporte",
+    "descricao": "• Usando uma ação padrão e 4 PD, você cura 2d10 pontos de vida em si mesmo ou em um aliado adjacente."
+  },
+  {
+    "id": "hab-faro-para-pistas",
+    "nome": "Faro para pistas",
+    "tipo": "Habilidades",
+    "categoria": "Investigacao",
+    "descricao": "• Uma vez por cena, ao fazer um teste para procurar pistas, você pode gastar 2 PD para receber +5 no teste."
+  },
+  {
+    "id": "hab-minucioso-na-investigacao",
+    "nome": "Minucioso na investigação",
+    "tipo": "Habilidades",
+    "categoria": "Investigacao",
+    "descricao": "• Em cenas de investigação, ao fazer um teste para procurar pistas, você pode rolar novamente qualquer dado com resultado menor que 10.\n• Você é obrigado a aceitar o segundo resultado, mesmo que seja menor que o primeiro."
+  },
+  {
+    "id": "hab-leitura-emocional",
+    "nome": "Leitura emocional",
+    "tipo": "Habilidades",
+    "categoria": "Social",
+    "descricao": "• Você percebe emoções e intenções (como medo, raiva ou malícia), recebendo +5 em testes sociais e impondo -5 ao oponente em testes opostos usando a perícia."
+  },
+  {
+    "id": "hab-primeira-impressao",
+    "nome": "Primeira Impressão",
+    "tipo": "Habilidades",
+    "categoria": "Social",
+    "descricao": "• Você dobra o bônus da sua Presença no primeiro teste social que realizar na cena."
+  },
+  {
+    "id": "hab-ecletico",
+    "nome": "Eclético",
+    "tipo": "Habilidades",
+    "categoria": "Outros",
+    "descricao": "• Gastando 2 PD, você adiciona +1d6 ao teste de uma perícia que não seja Luta ou Pontaria."
+  },
+  {
+    "id": "hab-treinamento-em-pericia",
+    "nome": "Treinamento em perícia",
+    "tipo": "Habilidades",
+    "categoria": "Outros",
+    "descricao": "• Escolha duas perícias: você se torna treinado em ambas."
+  },
+  {
+    "id": "hab-movimento-tatico",
+    "nome": "Movimento tático",
+    "tipo": "Habilidades",
+    "categoria": "Outros",
+    "descricao": "• Você pode gastar 2 PD para ignorar a penalidade de deslocamento em terreno difícil."
+  },
+  {
+    "id": "hab-inventario-otimizado",
+    "nome": "Inventário otimizado",
+    "tipo": "Habilidades",
+    "categoria": "Outros",
+    "descricao": "• Soma o seu Intelecto à sua Força para calcular a capacidade de carga do inventário.\n• Exemplo: com Força 1 e Intelecto 3, o inventário passa a ter 20 espaços."
+  },
+  {
+    "id": "hab-surto-de-adrenalina",
+    "nome": "Surto de adrenalina",
+    "tipo": "Habilidades",
+    "categoria": "Outros",
+    "descricao": "• Uma vez por rodada, você pode gastar 6 PD para realizar uma ação padrão ou de movimento adicional."
+  }
+]

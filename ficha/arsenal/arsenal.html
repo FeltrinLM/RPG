@@ -1,3 +1,4 @@
+<!-- arsenal/arsenal.html -->
 <aside class="coluna-arsenal" aria-label="Arsenal do personagem">
     <nav class="abas-arsenal" role="tablist" aria-label="Seções do arsenal">
         <button type="button" class="aba-arsenal ativa" role="tab" id="aba-habilidades"
@@ -15,40 +16,11 @@
     </nav>
 
     <div class="conteudo-arsenal" id="conteudo-arsenal">
-        <section role="tabpanel" id="painel-habilidades" aria-labelledby="aba-habilidades" data-painel="habilidades">
-            <div class="habilidades-acoes">
-                <!-- Ações ainda sem função; data-acao identifica cada botão para quando forem implementados -->
-                <button type="button" class="btn-habilidade-acao destaque" data-acao="adicionar">Adicionar</button>
-                <button type="button" class="btn-habilidade-acao discreto" data-acao="criar">Criar nova</button>
-            </div>
-            <div class="habilidades-lista" id="lista-habilidades"></div>
-        </section>
-        <section role="tabpanel" id="painel-inventario" aria-labelledby="aba-inventario" data-painel="inventario" hidden>
-            <!-- Conteúdo do inventário -->
-        </section>
-        <section role="tabpanel" id="painel-descricao" aria-labelledby="aba-descricao" data-painel="descricao" hidden>
-            <div class="descricao-campos">
-                <div class="descricao-campo">
-                    <label for="descricao-anotacoes">Anotações</label>
-                    <textarea id="descricao-anotacoes" data-campo="anotacoes"></textarea>
-                </div>
-                <div class="descricao-campo">
-                    <label for="descricao-aparencia">Aparência</label>
-                    <textarea id="descricao-aparencia" data-campo="aparencia"></textarea>
-                </div>
-                <div class="descricao-campo">
-                    <label for="descricao-personalidade">Personalidade</label>
-                    <textarea id="descricao-personalidade" data-campo="personalidade"></textarea>
-                </div>
-                <div class="descricao-campo">
-                    <label for="descricao-historico">Histórico</label>
-                    <textarea id="descricao-historico" data-campo="historico"></textarea>
-                </div>
-                <div class="descricao-campo">
-                    <label for="descricao-objetivo">Objetivo</label>
-                    <textarea id="descricao-objetivo" data-campo="objetivo"></textarea>
-                </div>
-            </div>
-        </section>
+        <section role="tabpanel" id="painel-habilidades" aria-labelledby="aba-habilidades"
+                 data-painel="habilidades" data-slot="habilidades"></section>
+        <section role="tabpanel" id="painel-inventario" aria-labelledby="aba-inventario"
+                 data-painel="inventario" data-slot="inventario" hidden></section>
+        <section role="tabpanel" id="painel-descricao" aria-labelledby="aba-descricao"
+                 data-painel="descricao" data-slot="descricao" hidden></section>
     </div>
 </aside>

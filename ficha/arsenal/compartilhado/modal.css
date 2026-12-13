@@ -1,0 +1,96 @@
+/* arsenal/compartilhado/modal.css */
+.arsenal-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.arsenal-modal-backdrop[hidden] {
+    display: none;
+}
+
+.arsenal-modal {
+    position: relative;
+    width: min(60vw, 960px);
+    height: min(60vh, 720px);
+    min-width: 18rem;
+    min-height: 16rem;
+    max-width: 92vw;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.4rem;
+    border-radius: 0.65rem;
+    border: 1px solid color-mix(in srgb, var(--principal) 22%, transparent);
+    background-color: var(--fundo, #141414);
+    color: var(--principal, #f5f5f5);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.arsenal-modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--principal) 12%, transparent);
+}
+
+.arsenal-modal-titulo {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.arsenal-modal-fechar {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid color-mix(in srgb, var(--principal) 20%, transparent);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: color-mix(in srgb, var(--principal) 80%, transparent);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.arsenal-modal-fechar:hover {
+    color: var(--principal, #fff);
+    border-color: color-mix(in srgb, var(--principal) 45%, transparent);
+    background-color: color-mix(in srgb, var(--principal) 8%, transparent);
+}
+
+.arsenal-modal-fechar:focus-visible {
+    outline: 2px solid var(--principal);
+    outline-offset: 2px;
+}
+
+.arsenal-modal-corpo {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+    color-scheme: dark;
+    scrollbar-width: thin;
+}
+
+@media (max-width: 992px) {
+    .arsenal-modal {
+        width: 85vw;
+        height: 70vh;
+    }
+}
