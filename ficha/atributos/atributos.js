@@ -16,6 +16,7 @@ const MAPA_RODA_FICHA = [
 
 const CHAVE_FICHA_FINAL = "extincao_ficha_final";
 const CHAVE_RASCUNHO = "extincao_personagem_rascunho";
+const DESLOCAMENTO_PADRAO = 4;
 
 const REGRAS_MODIFICADOR_STATUS = {
     moderado: {
@@ -216,6 +217,38 @@ export function calcularDefesa(ficha, equipBonus = 0, outrosBonus = 0) {
         outros,
         total: base + equip + outros,
     };
+}
+
+function extrairDeslocamento(ficha) {
+    const fontes = [
+        ficha,
+        ficha?.status,
+        ficha?.combate,
+        ficha?.movimento,
+        ficha?.atributosDerivados,
+    ].filter(Boolean);
+
+    for (const fonte of fontes) {
+        for (const chave of ["deslocamento", "deslocamentoQuadrados", "movimento", "desloc"]) {
+            const bruto = fonte[chave];
+            if (bruto && typeof bruto === "object") {
+                const n = Number(bruto.quadrados ?? bruto.valor ?? bruto.atual ?? NaN);
+                if (Number.isFinite(n)) return Math.max(0, Math.trunc(n));
+            }
+            if (typeof bruto === "number" && Number.isFinite(bruto)) {
+                return Math.max(0, Math.trunc(bruto));
+            }
+            if (typeof bruto === "string") {
+                const match = bruto.match(/-?\d+/);
+                if (match) {
+                    const n = Number(match[0]);
+                    if (Number.isFinite(n)) return Math.max(0, Math.trunc(n));
+                }
+            }
+        }
+    }
+
+    return DESLOCAMENTO_PADRAO;
 }
 
 function extrairRecurso(ficha, chavesCandidatas, maxPadrao, atualPadrao = maxPadrao, semMaximo = false) {
@@ -422,9 +455,16 @@ export async function montarModuloAtributos({
     const defesaTotalEl = containerEl.querySelector("#ficha-defesa-total");
     const defesaEquipEl = containerEl.querySelector("#ficha-defesa-equip");
     const defesaOutrosInput = containerEl.querySelector("#ficha-defesa-outros");
+    const deslocamentoValorEl = containerEl.querySelector("#ficha-deslocamento-valor");
+    const deslocamentoUnidadeEl = containerEl.querySelector("#ficha-deslocamento-unidade");
 
     const equipInicial = extrairDefesaEquipamento(ficha);
     const outrosInicial = extrairDefesaOutros(ficha);
+    let defesaTotalOverride =
+        typeof ficha?.defesaTotalManual === "number" && Number.isFinite(ficha.defesaTotalManual)
+            ? ficha.defesaTotalManual
+            : null;
+    let deslocamentoAtual = extrairDeslocamento(ficha);
 
     if (defesaEquipEl) {
         defesaEquipEl.textContent = String(equipInicial);
@@ -433,18 +473,38 @@ export async function montarModuloAtributos({
         defesaOutrosInput.value = String(outrosInicial);
     }
 
+    const renderizarDeslocamento = () => {
+        const qtd = Math.max(0, Math.trunc(Number(deslocamentoAtual) || 0));
+        deslocamentoAtual = qtd;
+        if (deslocamentoValorEl) {
+            deslocamentoValorEl.textContent = String(qtd);
+        }
+        if (deslocamentoUnidadeEl) {
+            deslocamentoUnidadeEl.textContent = qtd === 1 ? "quadrado" : "quadrados";
+        }
+    };
+
     const renderizarDefesa = () => {
         const outrosValor = defesaOutrosInput ? Number(defesaOutrosInput.value) || 0 : outrosInicial;
-        const { total } = calcularDefesa(ficha, equipInicial, outrosValor);
+        const calculada = calcularDefesa(ficha, equipInicial, outrosValor);
+        const totalFinal = defesaTotalOverride !== null ? defesaTotalOverride : calculada.total;
         if (defesaTotalEl) {
-            defesaTotalEl.textContent = String(total);
+            defesaTotalEl.textContent = String(totalFinal);
         }
     };
 
     renderizarDefesa();
+    renderizarDeslocamento();
 
     if (defesaOutrosInput) {
-        defesaOutrosInput.addEventListener("input", renderizarDefesa);
+        defesaOutrosInput.addEventListener("input", () => {
+            defesaTotalOverride = null;
+            if (ficha && typeof ficha === "object") {
+                delete ficha.defesaTotalManual;
+                ficha.defesaOutros = Number(defesaOutrosInput.value) || 0;
+            }
+            renderizarDefesa();
+        });
     }
 
     const maxInicial = calcularStatusMaximo(ficha, nivelAtual);
@@ -475,6 +535,10 @@ export async function montarModuloAtributos({
             max: recursosEstado.determinacao.max,
         };
         ficha.determinacaoTemporaria = recursosEstado.determinacaoTemp.atual;
+        ficha.deslocamento = deslocamentoAtual;
+        if (defesaTotalOverride !== null) {
+            ficha.defesaTotalManual = defesaTotalOverride;
+        }
         persistirFichaAtualizada(ficha, false);
     };
 
@@ -602,6 +666,26 @@ export async function montarModuloAtributos({
         el: containerEl.querySelector(`#${idValor}`),
     })).filter(({ el }) => Boolean(el));
 
+    const camposEditaveisExtras = [defesaTotalEl, deslocamentoValorEl].filter(Boolean);
+
+    const ativarEditavelNumerico = (el, valorInicial) => {
+        el.textContent = String(valorInicial);
+        el.contentEditable = "true";
+        el.setAttribute("inputmode", "numeric");
+    };
+
+    const desativarEditavelNumerico = (el) => {
+        el.contentEditable = "false";
+        el.removeAttribute("inputmode");
+    };
+
+    const lerInteiroEditado = (el, fallback = 0) => {
+        const textoLimpo = (el?.textContent || "").replace(/[^\d-]/g, "").trim();
+        if (textoLimpo === "" || textoLimpo === "-") return fallback;
+        const num = Number(textoLimpo);
+        return Number.isFinite(num) ? Math.trunc(num) : fallback;
+    };
+
     const entrarModoEdicao = () => {
         editandoAtributos = true;
         colunaEl.classList.add("editando-atributos");
@@ -613,10 +697,21 @@ export async function montarModuloAtributos({
         }
 
         elementosValor.forEach(({ sigla, el }) => {
-            el.textContent = String(obterValorAtributo(ficha, sigla));
-            el.contentEditable = "true";
-            el.setAttribute("inputmode", "numeric");
+            ativarEditavelNumerico(el, obterValorAtributo(ficha, sigla));
         });
+
+        const outrosValor = defesaOutrosInput ? Number(defesaOutrosInput.value) || 0 : outrosInicial;
+        const defesaExibida =
+            defesaTotalOverride !== null
+                ? defesaTotalOverride
+                : calcularDefesa(ficha, equipInicial, outrosValor).total;
+
+        if (defesaTotalEl) {
+            ativarEditavelNumerico(defesaTotalEl, defesaExibida);
+        }
+        if (deslocamentoValorEl) {
+            ativarEditavelNumerico(deslocamentoValorEl, deslocamentoAtual);
+        }
 
         elementosValor[0]?.el.focus();
     };
@@ -625,13 +720,24 @@ export async function montarModuloAtributos({
         if (!editandoAtributos) return;
 
         elementosValor.forEach(({ sigla, el }) => {
-            const textoLimpo = (el.textContent || "").replace(/[^\d-]/g, "").trim();
-            const valorNumerico = textoLimpo === "" || textoLimpo === "-" ? 0 : Number(textoLimpo) || 0;
+            const valorNumerico = lerInteiroEditado(el, 0);
             gravarAtributoNaFicha(ficha, sigla, valorNumerico);
-            el.contentEditable = "false";
-            el.removeAttribute("inputmode");
-            el.textContent = String(valorNumerico);
+            desativarEditavelNumerico(el);
         });
+
+        const outrosValor = defesaOutrosInput ? Number(defesaOutrosInput.value) || 0 : outrosInicial;
+        const defesaCalculada = calcularDefesa(ficha, equipInicial, outrosValor).total;
+
+        if (defesaTotalEl) {
+            const defesaEditada = lerInteiroEditado(defesaTotalEl, defesaCalculada);
+            desativarEditavelNumerico(defesaTotalEl);
+            defesaTotalOverride = defesaEditada !== defesaCalculada ? defesaEditada : null;
+        }
+
+        if (deslocamentoValorEl) {
+            deslocamentoAtual = Math.max(0, lerInteiroEditado(deslocamentoValorEl, deslocamentoAtual));
+            desativarEditavelNumerico(deslocamentoValorEl);
+        }
 
         editandoAtributos = false;
         colunaEl.classList.remove("editando-atributos");
@@ -642,8 +748,19 @@ export async function montarModuloAtributos({
             btnEditarAtributos.setAttribute("title", "Editar atributos");
         }
 
+        if (ficha && typeof ficha === "object") {
+            ficha.deslocamento = deslocamentoAtual;
+            ficha.defesaOutros = outrosValor;
+            if (defesaTotalOverride !== null) {
+                ficha.defesaTotalManual = defesaTotalOverride;
+            } else {
+                delete ficha.defesaTotalManual;
+            }
+        }
+
         renderizarValoresRoda();
         renderizarDefesa();
+        renderizarDeslocamento();
         aplicarNivel(nivelAtual, false);
         persistirFichaAtualizada(ficha, true);
 
@@ -652,7 +769,7 @@ export async function montarModuloAtributos({
         }
     };
 
-    elementosValor.forEach(({ el }) => {
+    [...elementosValor.map(({ el }) => el), ...camposEditaveisExtras].forEach((el) => {
         el.addEventListener("keydown", (e) => {
             if (!editandoAtributos) return;
 

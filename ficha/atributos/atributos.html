@@ -84,6 +84,18 @@
                 <ul class="lista-niveis" id="lista-niveis-opcoes" role="listbox" aria-label="Selecionar nível"></ul>
             </div>
 
+            <div class="bloco-deslocamento" aria-label="Deslocamento do personagem">
+                <span class="deslocamento-titulo">Deslocamento</span>
+                <div class="caixa-deslocamento">
+                    <span
+                            class="deslocamento-valor"
+                            id="ficha-deslocamento-valor"
+                            aria-label="Deslocamento em quadrados"
+                    >4</span>
+                    <span class="deslocamento-unidade" id="ficha-deslocamento-unidade">quadrados</span>
+                </div>
+            </div>
+
             <div class="bloco-defesa" aria-label="Defesa do personagem">
                 <div class="escudo-defesa" title="Defesa total">
                     <svg viewBox="0 0 64 72" class="escudo-svg" aria-hidden="true">
@@ -95,7 +107,11 @@
                                 stroke-linejoin="round"
                         />
                     </svg>
-                    <span class="escudo-valor" id="ficha-defesa-total">10</span>
+                    <span
+                            class="escudo-valor"
+                            id="ficha-defesa-total"
+                            aria-label="Defesa total"
+                    >10</span>
                 </div>
 
                 <div class="defesa-detalhes">

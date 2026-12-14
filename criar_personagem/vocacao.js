@@ -56,7 +56,7 @@ const VOCACOES = [
             "Enfrentar um predador maior de frente é um jeito rápido de morrer, e você sempre soube disso. Então aprendeu a esperar: o instante em que o animal olha para o outro lado, o ponto que ficou sem proteção. Você não luta limpo. Luta para ganhar.",
         periciaTreinada: "Sorrateiridade",
         habilidade: [
-            "Golpe de oportunidade. Ao realizar um ataque escondido, você pode gastar 2 PD para adicionar 1d6 ao dano.",
+            "Golpe de oportunidade. Quando atinge um alvo desprevenido, ou um alvo que você esteja flanqueando, você pode gastar 2 PD para adicionar 1d6 ao dano, o dano proveniente dessa habilidade é considerado letal",
         ],
     },
     {
@@ -66,10 +66,10 @@ const VOCACOES = [
             "Sozinho, ninguém dura. Você viu grupos inteiros desmoronarem por falta de comida, mas viu outros se desfazerem por falta de ânimo. Foi aí que entendeu o seu papel: ser a razão pela qual os outros ainda acreditam que dá.",
         periciaTreinada: "Social",
         habilidade: [
-            "Incentivo. Por 2 PD e uma ação padrão, você incentiva um aliado. Um aliado incentivado tem uma vantagem direta ao gastar PD em habilidades que:",
-            "Exijam um teste: ganham +1d6 no teste.",
-            "Causem dano: maximizam o dado de dano da habilidade (ex: ao incentivar um Oportunista, o 1d6 do Golpe de oportunidade vira 6).",
-            "Recuperem vida: maximizam o dado de cura da habilidade (ex: ao incentivar um Cuidador, o suprimento cura 6, e não 1d6).",
+            "Incentivo. Por 2PD e uma  ação padrão, você consegue incentivar um aliado. Um aliado nao pode ser incentivado mais de uma vez a cada descanso curto. Um aliado incentivado terá uma vantagem direta ao gastar PD’s em habilidades que:",
+            "Exijam um teste: ganham +1d6 no teste (Ex: Ao incentivar um entusiasta, ele terá +1d6 no teste de conhecimento ancestrais ao usar a habilidade estalo).",
+            "Causem dano: Maximizam o dado de dano proveniente da habilidade (Ex: Ao incentivar um oportunista, ele não precisará rolar 1d6 para calcular o dano da sua habilidade, pois esse dado será automaticamente maximizado para 6)",
+            "Recuperem vida: Maximizam o dado de cura proveniente da habilidade (Ex: Ao incentivar um cuidador, o suprimento criado por ele curará  6, e não 1d6)",
         ],
     },
     {
@@ -79,7 +79,7 @@ const VOCACOES = [
             "Ninguém vivo viu o mundo antigo, mas você não consegue parar de querer entendê-lo. Placas desbotadas, pedaços de máquinas, histórias recontadas tantas vezes que viraram lenda: você junta tudo, como peças de um quebra-cabeça que ninguém mais se importa em montar. Um dia, uma dessas peças encaixou justamente quando era preciso e abriu uma porta que nada mais abria. Desde então, cada coisa que você aprende sobre aquele mundo é uma chance a mais de continuar vivo neste.",
         periciaTreinada: "Conhecimentos ancestrais",
         habilidade: [
-            "Estalo. Ao gastar 2 PD em um teste de Conhecimentos ancestrais, você reduz a DT em 2, inclusive a do crítico (ex: um teste de DT 15 passa a ser DT 13; se tirar 18 no dado, você recebe os benefícios do crítico). Além disso, ao passar nesse teste, você ganha +2 em todas as perícias de Inteligência até o fim da cena.",
+            "Estalo. Ao gastar 2 PD em um teste de Conhecimentos ancestrais, você reduz a DT em 2 e aumenta a margem de ameaca do teste em 2 (ex: um teste de DT 15 passa a ser DT 13; se tirar 18 no dado, você recebe os benefícios do crítico). Além disso, ao passar nesse teste, você ganha +2 em todas as perícias de Inteligência até o fim da cena.",
         ],
     },
     {

@@ -1,14 +1,15 @@
 // arsenal/inventario/inventario.js
 import { botaoTexto, criar, salvarFichaNoCache } from "../compartilhado/cache-ficha.js";
-import { criarCardEditavel } from "../compartilhado/card-editavel.js";
-import { abrirModalArsenal } from "../compartilhado/modal.js";
+import { criarCardEditavel } from "../compartilhado/card-editavel/card-editavel.js";
+import { aplicarDicionario } from "../compartilhado/dicionario/dicionario.js";
+import { abrirModalArsenal } from "../compartilhado/modal/modal.js";
 
 const CATALOGO_ITENS_URL = new URL("./catalogo-itens.json", import.meta.url);
 const CSS_CARD_URL = new URL("../compartilhado/card-editavel.css", import.meta.url);
 
 const BASE_ESPACOS = 5;
 const ESPACOS_POR_FORCA = 5;
-const MARGEM_MAXIMA_SLOTS = 120; // margem ampla para níveis altos e bônus de FOR
+const MARGEM_MAXIMA_SLOTS = 120;
 
 let contadorItens = 0;
 
@@ -256,6 +257,7 @@ function montarCatalogoComCategorias({ catalogo, categorias, aoSelecionarItem })
         });
 
         listaItensEl.replaceChildren(...cards);
+        aplicarDicionario(listaItensEl);
     }
 
     opcoesFiltro.forEach((rotulo) => {
@@ -436,6 +438,7 @@ export function iniciarInventario(containerEl, ficha, opcoes = {}) {
     if (!lista || !painel) return;
 
     garantirCssCardCompartilhado();
+    aplicarDicionario(containerEl);
 
     let fichaAtiva = ficha;
     const itens = Array.isArray(fichaAtiva?.inventario) ? fichaAtiva.inventario : [];

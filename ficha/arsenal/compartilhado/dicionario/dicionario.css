@@ -1,0 +1,53 @@
+/* arsenal/compartilhado/dicionario.css */
+.termo-dicionario {
+    text-decoration: none;
+    color: var(--suporte, #22c55e);
+    cursor: help;
+    border-radius: 2px;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.termo-dicionario:hover,
+.termo-dicionario:focus-visible {
+    color: var(--suporte, #4ade80);
+    background-color: color-mix(in srgb, var(--suporte, #22c55e) 14%, transparent);
+    outline: none;
+}
+
+.balao-dicionario {
+    position: fixed;
+    z-index: 9999;
+    max-width: min(320px, calc(100vw - 24px));
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--principal, #ffffff) 22%, transparent);
+    background-color: #17181c;
+    color: #f4f4f6;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.balao-dicionario.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.balao-dicionario-titulo {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--suporte, #22c55e);
+}
+
+.balao-dicionario-descricao {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #e4e4e7;
+    white-space: pre-line;
+}

@@ -12,7 +12,7 @@ export const PERICIAS_SISTEMA = [
     { id: "social", nome: "Social", atributo: "PRE" },
     { id: "intuicao", nome: "Intuição", atributo: "PRE" },
     { id: "vontade", nome: "Vontade", atributo: "PRE" },
-    { id: "sorrateiridade", nome: "Sorrateiridade", atributo: "PRE" },
+    { id: "sorrateiridade", nome: "Sorrateiridade", atributo: "DES" },
     { id: "iniciativa", nome: "Iniciativa", atributo: "DES" },
     { id: "pilotagem", nome: "Pilotagem", atributo: "DES" },
     { id: "pontaria", nome: "Pontaria", atributo: "DES" },

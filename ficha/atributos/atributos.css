@@ -147,18 +147,22 @@
     text-align: center;
 }
 
-.coluna-atributos.editando-atributos .roda-ficha .atributo-valor {
+.coluna-atributos.editando-atributos .roda-ficha .atributo-valor,
+.coluna-atributos.editando-atributos .escudo-valor,
+.coluna-atributos.editando-atributos .deslocamento-valor {
     text-decoration: underline;
     text-underline-offset: 0.14em;
     text-decoration-thickness: 2px;
     cursor: text;
     outline: none;
     border-radius: 0.2rem;
-    padding: 0 0.15em;
+    padding: 0 0.2em;
     background-color: rgba(255, 255, 255, 0.08);
 }
 
-.coluna-atributos.editando-atributos .roda-ficha .atributo-valor:focus {
+.coluna-atributos.editando-atributos .roda-ficha .atributo-valor:focus,
+.coluna-atributos.editando-atributos .escudo-valor:focus,
+.coluna-atributos.editando-atributos .deslocamento-valor:focus {
     background-color: rgba(255, 255, 255, 0.16);
 }
 
@@ -171,7 +175,7 @@
     pointer-events: none;
 }
 
-/* ========== Status de Combate (Nível, Defesa, Vida e Determinação) ========== */
+/* ========== Status de Combate (Nível, Deslocamento, Defesa, Vida e Determinação) ========== */
 
 .status-combate-ficha {
     display: flex;
@@ -185,9 +189,9 @@
 
 .topo-status-linha {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 0.65rem;
+    gap: 1rem;
 }
 
 .bloco-quadrado {
@@ -290,6 +294,61 @@
 .opcao-nivel.ativo {
     background-color: color-mix(in srgb, var(--principal) 22%, transparent);
     color: #ffffff;
+}
+
+.bloco-deslocamento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.28rem;
+    margin-right: 0.35rem;
+    min-width: 0;
+}
+
+.deslocamento-titulo {
+    order: 2;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--principal) 72%, transparent);
+    white-space: nowrap;
+}
+
+.caixa-deslocamento {
+    order: 1;
+    height: 2.75rem;
+    padding: 0 0.55rem;
+    border: 1.5px solid color-mix(in srgb, var(--principal) 45%, transparent);
+    background-color: color-mix(in srgb, var(--fundo) 85%, black);
+    color: var(--principal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.coluna-atributos.editando-atributos .caixa-deslocamento {
+    border-color: var(--principal);
+    background-color: color-mix(in srgb, var(--principal) 10%, var(--fundo));
+}
+
+.deslocamento-valor {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    min-width: 1.1ch;
+    text-align: center;
+}
+
+.deslocamento-unidade {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--principal) 72%, transparent);
+    white-space: nowrap;
 }
 
 .bloco-defesa {

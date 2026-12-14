@@ -1,14 +1,16 @@
 // arsenal/habilidades/habilidades.js
 import { botaoTexto, criar, salvarFichaNoCache } from "../compartilhado/cache-ficha.js";
-import { criarCardEditavel } from "../compartilhado/card-editavel.js";
-import { abrirModalArsenal } from "../compartilhado/modal.js";
+import { criarCardEditavel } from "../compartilhado/card-editavel/card-editavel.js";
+import { aplicarDicionario } from "../compartilhado/dicionario/dicionario.js";
+import { abrirModalArsenal } from "../compartilhado/modal/modal.js";
 import {
     carregarCatalogoEspeciais,
     montarListaEspeciais,
 } from "./especiais.js";
 
+const CSS_CARD_URL = new URL("../compartilhado/card-editavel/card-editavel.css", import.meta.url);
+
 const CATALOGO_HABILIDADES_URL = new URL("./catalogo-habilidades.json", import.meta.url);
-const CSS_CARD_URL = new URL("../compartilhado/card-editavel.css", import.meta.url);
 
 const TIPOS_HABILIDADE = ["Habilidades", "Especiais"];
 
@@ -262,6 +264,7 @@ function montarCatalogoHabilidadesModal({
             });
 
             listaEl.replaceChildren(...cards);
+            aplicarDicionario(listaEl);
         }
 
         inputBusca.addEventListener("input", () => {
@@ -279,15 +282,15 @@ function montarCatalogoHabilidadesModal({
             linhaCategoriaWrap.hidden = true;
             linhaCategoriaWrap.replaceChildren();
 
-            areaConteudo.replaceChildren(
-                montarListaEspeciais({
-                    catalogo: catalogoEspeciais,
-                    ficha,
-                    criar,
-                    botaoTexto,
-                    aoSelecionarHabilidade,
-                }),
-            );
+            const listaEsp = montarListaEspeciais({
+                catalogo: catalogoEspeciais,
+                ficha,
+                criar,
+                botaoTexto,
+                aoSelecionarHabilidade,
+            });
+            areaConteudo.replaceChildren(listaEsp);
+            aplicarDicionario(listaEsp);
             return;
         }
 
@@ -368,6 +371,7 @@ export function iniciarHabilidades(containerEl, ficha) {
     if (!lista || !painel) return;
 
     garantirCssCardCompartilhado();
+    aplicarDicionario(containerEl);
 
     const habilidades = Array.isArray(ficha?.habilidades)
         ? ficha.habilidades

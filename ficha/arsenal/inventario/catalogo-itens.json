@@ -13,7 +13,7 @@
     "categoria": "Combate corpo a corpo",
     "espacos": 1,
     "quantidade": 1,
-    "descricao": "• Atributo utilizado: Destreza ou Força\n• Alcance: Curto\n• Dano base: 1d6\n• Crítico: Resultado natural de 19 ou 20\n• Estocada: No 1º turno de combate, ao gastar 2 PD logo após uma ação de movimento, adiciona +1d6 de dano ao ataque."
+    "descricao": "• Atributo utilizado: Destreza ou Força\n• Alcance: Curto\n• Dano base: 1d6\n• Crítico: Resultado natural de 19 ou 20\n• Estocada: Ao gastar 2 PD logo após uma ação de movimento, adiciona +1d6 de dano ao ataque."
   },
   {
     "id": "item-machado",
@@ -29,7 +29,7 @@
     "categoria": "Combate corpo a corpo",
     "espacos": 1,
     "quantidade": 1,
-    "descricao": "• Atributo utilizado: Destreza ou Força\n• Alcance: Corpo a corpo\n• Dano base: 1d6\n• Crítico: Resultado natural de 18, 19 ou 20\n• Sangramento: Ao gastar 1 PD, se o alvo falhar em um teste de Fortitude (DT igual ao ataque), abre uma ferida que causa 1d4 de dano por 1d4 rodadas. Não acumula, mas pode ser reiniciado antes de terminar."
+    "descricao": "• Atributo utilizado: Destreza ou Força\n• Alcance: Corpo a corpo\n• Dano base: 1d6\n• Crítico: Resultado natural de 18, 19 ou 20\n• Sangramento: Ao gastar 2 PD aplica sangramento no alvo"
   },
   {
     "id": "item-arco",

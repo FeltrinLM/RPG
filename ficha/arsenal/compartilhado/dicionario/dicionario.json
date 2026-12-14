@@ -1,0 +1,114 @@
+{
+  "empurrar": {
+    "titulo": "Empurrar",
+    "descricao": "Desloca o alvo em até 1 quadrado de distância."
+  },
+  "derrubar": {
+    "titulo": "Derrubar",
+    "descricao": "O alvo deve fazer um teste de Capacidade física com DT igual ao ataque; se falhar, cai, fazendo com que todo ataque contra ele receba +2 no acerto e na margem de ameaça até a rodada em que o alvo agir."
+  },
+  "sangramento": {
+    "titulo": "Sangramento",
+    "descricao": "Efeito contínuo que causa 1d4 de dano recorrente por 1d4 rodadas ou até ser contido, caso o alvo falhe em um teste de Fortitude com DT igual ao ataque. Não acumula."
+  },
+  "critico": {
+    "titulo": "Acerto crítico",
+    "descricao": "Acerto garantido que ocorre quando o ataque atinge a margem de ameaça, duplicando o dado de dano base da arma."
+  },
+  "acerto critico": {
+    "titulo": "Acerto crítico",
+    "descricao": "Acerto garantido que ocorre quando o ataque atinge a margem de ameaça, duplicando o dado de dano base da arma."
+  },
+  "letal": {
+    "titulo": "Letal",
+    "descricao": "Dano que também é multiplicado com o acerto crítico."
+  },
+  "corpo a corpo": {
+    "titulo": "Alcance corpo a corpo",
+    "descricao": "Ataque ou efeito que pode ocorrer a até 1 quadrado adjacente."
+  },
+  "alcance corpo a corpo": {
+    "titulo": "Alcance corpo a corpo",
+    "descricao": "Ataque ou efeito que pode ocorrer a até 1 quadrado adjacente."
+  },
+  "alcance curto": {
+    "titulo": "Alcance curto",
+    "descricao": "Ataque ou efeito que pode ocorrer a até 2 quadrados adjacentes."
+  },
+  "curto": {
+    "titulo": "Alcance curto",
+    "descricao": "Ataque ou efeito que pode ocorrer a até 2 quadrados adjacentes."
+  },
+  "alcance medio": {
+    "titulo": "Alcance médio",
+    "descricao": "Ataque ou efeito que pode ocorrer a até 3 quadrados adjacentes."
+  },
+  "medio": {
+    "titulo": "Alcance médio",
+    "descricao": "Ataque ou efeito que pode ocorrer a até 3 quadrados adjacentes."
+  },
+  "media": {
+    "titulo": "Alcance médio",
+    "descricao": "Ataque ou efeito que pode ocorrer a até 3 quadrados adjacentes."
+  },
+  "alcance longo": {
+    "titulo": "Alcance longo",
+    "descricao": "Ataque ou efeito que pode ocorrer a até 4 quadrados adjacentes."
+  },
+  "longo": {
+    "titulo": "Alcance longo",
+    "descricao": "Ataque ou efeito que pode ocorrer a até 4 quadrados adjacentes."
+  },
+  "acao de movimento": {
+    "titulo": "Ação de movimento",
+    "descricao": "Tipo de ação usada normalmente para deslocamento ou manobras rápidas durante o turno."
+  },
+  "acao padrao": {
+    "titulo": "Ação padrão",
+    "descricao": "Tipo de ação principal do turno, usada em ataques, conjurações ou efeitos de maior impacto."
+  },
+  "acao livre": {
+    "titulo": "Ação livre",
+    "descricao": "Ação rápida que não consome ação padrão nem ação de movimento, sujeita ao bom senso ou limite da cena."
+  },
+  "dt": {
+    "titulo": "DT",
+    "descricao": "Dificuldade de teste; para obter sucesso, o resultado do teste deve ser maior que a DT definida."
+  },
+  "defesa": {
+    "titulo": "Defesa",
+    "descricao": "Valor que o alvo precisa alcançar ou superar em um teste de ataque para acertar você."
+  },
+  "margem de ameaca": {
+    "titulo": "Margem de ameaça",
+    "descricao": "Faixa de resultados naturais no dado necessária para ativar o efeito crítico; aumentar a margem de ameaça significa reduzir o valor mínimo exigido no dado para acionar o crítico."
+  },
+  "terreno dificil": {
+    "titulo": "Terreno difícil",
+    "descricao": "Reduz pela metade o deslocamento das criaturas que estiverem sobre ele."
+  },
+  "levantar": {
+    "titulo": "Levantar",
+    "descricao": "Ação necessária para sair do estado morrendo."
+  },
+  "acalmar": {
+    "titulo": "Acalmar",
+    "descricao": "Ação necessária para sair do estado enlouquecendo."
+  },
+  "oculto": {
+    "titulo": "Oculto(a)(s)",
+    "descricao": "Itens que não são aparentes para quem observa você."
+  },
+  "oculta": {
+    "titulo": "Oculto(a)(s)",
+    "descricao": "Itens que não são aparentes para quem observa você."
+  },
+  "ocultos": {
+    "titulo": "Oculto(a)(s)",
+    "descricao": "Itens que não são aparentes para quem observa você."
+  },
+  "ocultas": {
+    "titulo": "Oculto(a)(s)",
+    "descricao": "Itens que não são aparentes para quem observa você."
+  }
+}
