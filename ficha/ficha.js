@@ -257,3 +257,78 @@ document.addEventListener("extincao:atributos-atualizados", ({ detail }) => {
         htmlUrl: "./pericias.html",
     });
 });
+
+function obterFichaParaExportar() {
+    let ficha = null;
+    try {
+        ficha = lerFichaExportada();
+    } catch {
+        ficha = null;
+    }
+
+    const base = ficha && typeof ficha === "object" ? ficha : fichaAtual;
+    if (!base || typeof base !== "object") return null;
+
+    const foto = localStorage.getItem(CHAVE_FOTO_FICHA);
+    return foto ? { ...base, foto } : { ...base };
+}
+
+function sanitizarNomeArquivo(nome) {
+    return (
+        String(nome || "personagem")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "") || "personagem"
+    );
+}
+
+export function exportarFichaJson() {
+    const ficha = obterFichaParaExportar();
+    if (!ficha) {
+        alert("Nenhuma ficha encontrada para exportar.");
+        return;
+    }
+
+    const nomePersonagem =
+        ficha?.nome || ficha?.toquesFinais?.nome || ficha?.identidade?.nome || "personagem";
+    const nomeArquivo = `ficha-${sanitizarNomeArquivo(nomePersonagem)}.json`;
+    const conteudo = JSON.stringify(ficha, null, 2);
+
+    const blob = new Blob([conteudo], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = nomeArquivo;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+}
+
+export function inicializarBotaoExportar() {
+    if (document.getElementById("btn-exportar-ficha")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btn-exportar-ficha";
+    btn.className = "btn-exportar-ficha";
+    btn.setAttribute("aria-label", "Exportar ficha");
+    btn.title = "Exportar ficha (.json)";
+    btn.innerHTML = `
+        <svg viewBox="0 0 24 24" class="icone-exportar" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                  fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Exportar ficha</span>
+    `;
+
+    btn.addEventListener("click", exportarFichaJson);
+    document.body.appendChild(btn);
+}
+
+inicializarBotaoExportar();

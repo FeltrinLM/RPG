@@ -252,3 +252,43 @@ body {
         gap: 0.95rem;
     }
 }
+
+.btn-exportar-ficha {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 0.4rem;
+    border: 1px solid color-mix(in srgb, var(--principal, #ffffff) 32%, transparent);
+    background-color: color-mix(in srgb, var(--fundo, #141414) 90%, black);
+    color: var(--principal, #ffffff);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-exportar-ficha:hover,
+.btn-exportar-ficha:focus-visible {
+    outline: none;
+    border-color: var(--principal, #ffffff);
+    background-color: color-mix(in srgb, var(--principal, #ffffff) 12%, var(--fundo, #141414));
+    transform: translateY(-1px);
+}
+
+.btn-exportar-ficha:active {
+    transform: translateY(0);
+}
+
+.btn-exportar-ficha .icone-exportar {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}

@@ -125,13 +125,23 @@
     "categoria": "Suporte",
     "descricao": "• Você pode gastar 3 PD para permitir que um aliado role novamente um teste uma única vez."
   },
+
   {
-    "id": "hab-paramedico",
-    "nome": "Paramédico",
+    "id": "hab-vitalidade-amplificada",
+    "nome": "Vitalidade amplificada",
     "tipo": "Habilidades",
     "categoria": "Suporte",
-    "descricao": "• Usando uma ação padrão e 4 PD, você cura 2d10 pontos de vida em si mesmo ou em um aliado adjacente."
+    "descricao": "• Aumenta em um passo todos os dados e efeitos de cura que você recebe ou concede, incluindo recuperações do descanso curto.\n• Exemplo: uma habilidade ou fonte que curaria 1d6 passa a curar 1d8."
   },
+
+  {
+    "id": "hab-mao-firme",
+    "nome": "Mão firme",
+    "tipo": "Habilidades",
+    "categoria": "Suporte",
+    "descricao": "• Ao retirar um aliado do estado morrendo, você restaura pontos de vida nele iguais ao seu bônus total de Medicina."
+  },
+
   {
     "id": "hab-ecletico",
     "nome": "Eclético",
